@@ -16,21 +16,24 @@
             --border: #e2e8f0;
             --border-hover: #cbd5e1;
             --text: #0f172a;
-            --text-muted: #64748b;
+            --text-muted: #526071;
             --accent: #0284c7;
-            --accent-soft: rgba(2, 132, 199, 0.1);
+            --accent-soft: rgba(2, 132, 199, 0.11);
             --accent-border: rgba(2, 132, 199, 0.28);
             --plant: #15803d;
-            --plant-soft: rgba(21, 128, 61, 0.1);
-            --plant-border: rgba(21, 128, 61, 0.28);
-            --warm: #b45309;
-            --warm-soft: rgba(180, 83, 9, 0.1);
-            --warm-border: rgba(180, 83, 9, 0.28);
-            --danger: #b91c1c;
-            --danger-soft: rgba(185, 28, 28, 0.08);
-            --danger-border: rgba(185, 28, 28, 0.25);
-            --radius: 14px;
-            --shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+            --plant-soft: rgba(21, 128, 61, 0.12);
+            --plant-border: rgba(21, 128, 61, 0.3);
+            --code-purple: #7c3aed;
+            --code-soft: rgba(124, 58, 237, 0.1);
+            --code-border: rgba(124, 58, 237, 0.26);
+            --warm: #d97706;
+            --warm-soft: rgba(217, 119, 6, 0.12);
+            --warm-border: rgba(217, 119, 6, 0.3);
+            --coral: #e11d48;
+            --coral-soft: rgba(225, 29, 72, 0.1);
+            --coral-border: rgba(225, 29, 72, 0.26);
+            --radius: 16px;
+            --shadow: 0 6px 22px rgba(15, 23, 42, 0.05);
         }
 
         * {
@@ -45,8 +48,8 @@
             color: var(--text);
             min-height: 100vh;
             line-height: 1.65;
-            padding-bottom: 48px;
-            background-image: radial-gradient(circle at 12% 0%, rgba(21, 128, 61, 0.06), transparent 42%), radial-gradient(circle at 88% 8%, rgba(2, 132, 199, 0.06), transparent 42%);
+            padding-bottom: 52px;
+            background-image: radial-gradient(circle at 10% 4%, rgba(21, 128, 61, 0.09), transparent 40%), radial-gradient(circle at 90% 8%, rgba(2, 132, 199, 0.09), transparent 40%), radial-gradient(circle at 82% 72%, rgba(124, 58, 237, 0.07), transparent 42%), radial-gradient(circle at 18% 82%, rgba(217, 119, 6, 0.08), transparent 42%);
         }
 
             body.lock-in-mode .hide-in-lock {
@@ -63,7 +66,7 @@
             position: sticky;
             top: 0;
             z-index: 50;
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
             padding: 12px 20px;
@@ -86,10 +89,10 @@
         }
 
         .logo-box {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            background: var(--plant-soft);
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(21, 128, 61, 0.14), rgba(2, 132, 199, 0.14));
             border: 1px solid var(--plant-border);
             display: grid;
             place-items: center;
@@ -97,7 +100,7 @@
         }
 
         .brand-info h1 {
-            font-size: 1.08rem;
+            font-size: 1.12rem;
             font-weight: 800;
             color: var(--text);
         }
@@ -112,17 +115,17 @@
         }
 
         .level-pill {
-            background: var(--accent-soft);
-            color: var(--accent);
-            border: 1px solid var(--accent-border);
-            padding: 1px 9px;
+            background: var(--code-soft);
+            color: var(--code-purple);
+            border: 1px solid var(--code-border);
+            padding: 1px 10px;
             border-radius: 999px;
             font-weight: 700;
         }
 
         .mini-bar {
-            width: 78px;
-            height: 6px;
+            width: 82px;
+            height: 7px;
             background: #e2e8f0;
             border-radius: 999px;
             overflow: hidden;
@@ -130,7 +133,7 @@
 
         .mini-bar-fill {
             height: 100%;
-            background: linear-gradient(90deg, var(--accent), var(--plant));
+            background: linear-gradient(90deg, var(--plant), var(--accent), var(--code-purple));
             width: 0%;
             transition: width 0.35s ease;
         }
@@ -149,7 +152,7 @@
             padding: 7px 12px;
             border-radius: 10px;
             font-size: 0.82rem;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -160,6 +163,7 @@
             .btn:hover {
                 border-color: var(--border-hover);
                 background: var(--surface-2);
+                transform: translateY(-1px);
             }
 
             .btn.active {
@@ -175,13 +179,13 @@
             }
 
         .btn-primary {
-            background: var(--plant);
-            border-color: var(--plant);
+            background: linear-gradient(135deg, #15803d, #0284c7);
+            border: none;
             color: #ffffff;
         }
 
             .btn-primary:hover {
-                background: #166534;
+                filter: brightness(1.05);
             }
 
         /* Container */
@@ -191,13 +195,13 @@
             padding: 20px;
         }
 
-        /* Focus & Reality Banner */
+        /* Reality & Focus Banner */
         .reality-banner {
-            background: var(--surface-2);
-            border: 1px solid var(--danger-border);
-            border-right: 4px solid var(--danger);
+            background: linear-gradient(135deg, #fffbeb 0%, #ffffff 55%, #f0f9ff 100%);
+            border: 1px solid var(--warm-border);
+            border-right: 5px solid var(--coral);
             border-radius: var(--radius);
-            padding: 14px 18px;
+            padding: 16px 18px;
             margin-bottom: 18px;
             display: flex;
             flex-wrap: wrap;
@@ -215,7 +219,7 @@
             .reality-banner.success-state {
                 border-color: var(--plant-border);
                 border-right-color: var(--plant);
-                background: rgba(21, 128, 61, 0.04);
+                background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 65%, #f0f9ff 100%);
             }
 
         .reality-content {
@@ -227,13 +231,13 @@
         }
 
         .reality-badge {
-            font-size: 0.75rem;
-            font-weight: 700;
-            padding: 3px 10px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            padding: 4px 11px;
             border-radius: 999px;
-            background: var(--danger-soft);
-            color: var(--danger);
-            border: 1px solid var(--danger-border);
+            background: var(--coral-soft);
+            color: var(--coral);
+            border: 1px solid var(--coral-border);
             white-space: nowrap;
         }
 
@@ -250,18 +254,27 @@
         }
 
         .reality-text {
-            font-size: 0.92rem;
-            font-weight: 700;
+            font-size: 0.96rem;
+            font-weight: 800;
             color: var(--text);
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .banner-side {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         .penalty-alert {
             width: 100%;
             font-size: 0.82rem;
             font-weight: 700;
-            color: var(--danger);
-            background: var(--danger-soft);
-            border: 1px solid var(--danger-border);
+            color: var(--coral);
+            background: var(--coral-soft);
+            border: 1px solid var(--coral-border);
             padding: 7px 11px;
             border-radius: 8px;
             display: none;
@@ -296,19 +309,19 @@
         }
 
             .kpi-card:nth-child(1) {
-                border-top: 3px solid var(--accent);
+                border-top: 4px solid var(--accent);
             }
 
             .kpi-card:nth-child(2) {
-                border-top: 3px solid var(--plant);
+                border-top: 4px solid var(--plant);
             }
 
             .kpi-card:nth-child(3) {
-                border-top: 3px solid var(--warm);
+                border-top: 4px solid var(--coral);
             }
 
             .kpi-card:nth-child(4) {
-                border-top: 3px solid #0d9488;
+                border-top: 4px solid var(--warm);
             }
 
         .kpi-label {
@@ -317,6 +330,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            font-weight: 700;
         }
 
         .kpi-value {
@@ -332,8 +346,59 @@
         }
 
         .lost-xp {
-            color: var(--danger);
+            color: var(--coral);
             font-weight: 700;
+        }
+
+        /* Visual Theme Strip (Prayer, Code & Study) */
+        .vibe-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 720px) {
+            .vibe-strip {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .vibe-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 11px 14px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            box-shadow: var(--shadow);
+        }
+
+            .vibe-card.prayer {
+                border-bottom: 3px solid var(--plant);
+                background: linear-gradient(180deg, #ffffff 70%, rgba(21, 128, 61, 0.05));
+            }
+
+            .vibe-card.code {
+                border-bottom: 3px solid var(--code-purple);
+                background: linear-gradient(180deg, #ffffff 70%, rgba(124, 58, 237, 0.05));
+            }
+
+            .vibe-card.travel {
+                border-bottom: 3px solid var(--accent);
+                background: linear-gradient(180deg, #ffffff 70%, rgba(2, 132, 199, 0.05));
+            }
+
+        .vibe-title {
+            font-size: 0.83rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .vibe-sub {
+            font-size: 0.74rem;
+            color: var(--text-muted);
         }
 
         /* Main 2-Column Layout */
@@ -368,7 +433,7 @@
         }
 
         .card-title {
-            font-size: 1.02rem;
+            font-size: 1.04rem;
             font-weight: 800;
             color: var(--text);
         }
@@ -376,7 +441,7 @@
         /* Tasks Section */
         .progress-track {
             width: 100%;
-            height: 8px;
+            height: 9px;
             background: #e2e8f0;
             border-radius: 999px;
             overflow: hidden;
@@ -385,7 +450,7 @@
 
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, var(--accent), var(--plant));
+            background: linear-gradient(90deg, var(--plant), var(--accent), var(--code-purple));
             width: 0%;
             transition: width 0.35s ease;
         }
@@ -446,14 +511,14 @@
             }
 
             .task-item.done {
-                background: rgba(21, 128, 61, 0.06);
+                background: rgba(21, 128, 61, 0.08);
                 border-color: var(--plant-border);
             }
 
         .task-right {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 11px;
             flex: 1;
         }
 
@@ -506,6 +571,24 @@
             font-weight: 700;
         }
 
+            .cat-tag.cat-prayer {
+                background: var(--plant-soft);
+                color: var(--plant);
+                border-color: var(--plant-border);
+            }
+
+            .cat-tag.cat-code {
+                background: var(--code-soft);
+                color: var(--code-purple);
+                border-color: var(--code-border);
+            }
+
+            .cat-tag.cat-disc {
+                background: var(--warm-soft);
+                color: var(--warm);
+                border-color: var(--warm-border);
+            }
+
         .xp-tag {
             font-size: 0.75rem;
             font-weight: 800;
@@ -533,8 +616,8 @@
         }
 
             .del-task-btn:hover {
-                color: var(--danger);
-                background: var(--danger-soft);
+                color: var(--coral);
+                background: var(--coral-soft);
             }
 
         /* Add Task Inline Form */
@@ -668,9 +751,9 @@
             font-weight: 700;
             padding: 3px 8px;
             border-radius: 6px;
-            background: var(--plant-soft);
-            color: var(--plant);
-            border: 1px solid var(--plant-border);
+            background: var(--code-soft);
+            color: var(--code-purple);
+            border: 1px solid var(--code-border);
         }
 
         .dose-title {
@@ -911,15 +994,18 @@
         <div class="header-inner">
             <div class="brand">
                 <div class="logo-box" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                        <polyline points="9 12 11 14 15 10" />
+                    <!-- SVG فنّي يجمع بين البوصلة/الطريق الأخضر وأقواس الكود -->
+                    <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+                        <circle cx="14" cy="14" r="11" stroke="#15803d" stroke-width="2.2" fill="#ffffff" />
+                        <path d="M9.5 10.5L6.5 14L9.5 17.5" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M18.5 10.5L21.5 14L18.5 17.5" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="14" cy="14" r="2.2" fill="#d97706" />
                     </svg>
                 </div>
                 <div class="brand-info">
-                    <h1>مساعد أحمد الشخصي</h1>
+                    <h1>🌱 مساعد أحمد الشخصي</h1>
                     <div class="level-wrap">
-                        <span class="level-pill" id="levelBadge">Level 1 • مبتدئ منضبط</span>
+                        <span class="level-pill" id="levelBadge">👑 Level 1 • مبتدئ منضبط</span>
                         <div class="mini-bar"><div class="mini-bar-fill" id="xpProgressFill"></div></div>
                         <span id="xpProgressText">0 / 250 XP</span>
                     </div>
@@ -927,46 +1013,83 @@
             </div>
 
             <div class="header-actions">
-                <button class="btn btn-primary" id="installBtn" style="display:none;">تثبيت التطبيق</button>
-                <button class="btn" id="lockInBtn" title="وضع التركيز الكامل (Escape للخروج)">وضع التركيز</button>
-                <button class="btn" id="notifBtn">تفعيل الإشعارات</button>
-                <button class="btn hide-in-lock" id="excuseBtn">مشوار / استثناء</button>
-                <button class="btn hide-in-lock" id="cardBtn">بطاقة إنجازي</button>
+                <button class="btn btn-primary" id="installBtn" style="display:none;">📲 تثبيت التطبيق</button>
+                <button class="btn" id="lockInBtn" title="وضع التركيز الكامل (Escape للخروج)">🎯 وضع التركيز</button>
+                <button class="btn" id="notifBtn">🔔 تفعيل الإشعارات</button>
+                <button class="btn hide-in-lock" id="excuseBtn">🚗 مشوار / استثناء</button>
+                <button class="btn hide-in-lock" id="cardBtn">🏆 بطاقة إنجازي</button>
             </div>
         </div>
     </header>
 
     <main class="container">
-        <!-- Reality & Focus Banner + Live Countdown -->
+        <!-- Reality & Focus Banner + Live Countdown (يتغير في كل دخول) -->
         <div class="reality-banner" id="realityBanner">
             <div class="reality-content">
-                <span class="reality-badge" id="realityBadge">تنبيه التركيز</span>
-                <div class="reality-text" id="realityText">هتفضل مكانك طول ما أنت بتأجل.. غيرك دلوقتي بيخلص مشاريعه وأنت لسه بتتفرج!</div>
+                <span class="reality-badge" id="realityBadge">🔥 صدمة الواقع</span>
+                <div class="reality-text" id="realityText">أنت مش موجود ولا إيه؟ لازم تشتغل وتطوّر نفسك عشان تسافر وتوصل للي بتتمناه!</div>
             </div>
-            <div class="urgency-pill" id="urgencyCountdownEl">متبقي على نهاية اليوم: --:--:--</div>
+            <div class="banner-side">
+                <button type="button" class="btn" id="nextQuoteBtn" style="padding:5px 10px; font-size:0.76rem;" title="تغيير الجملة المحفزة الآن">⚡ جملة تانية</button>
+                <div class="urgency-pill" id="urgencyCountdownEl">⏳ متبقي على نهاية اليوم: --:--:--</div>
+            </div>
             <div class="penalty-alert" id="penaltyAlertEl"></div>
         </div>
+
+        <!-- Visual Vibe Strip: الصلاة، البرمجة، والسفر والطموح -->
+        <section class="vibe-strip hide-in-lock" aria-label="محاور اليوم">
+            <div class="vibe-card prayer">
+                <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                    <path d="M16 5C11.5 8.2 9 11.4 9 15.5V26H23V15.5C23 11.4 20.5 8.2 16 5Z" fill="#dcfce7" stroke="#15803d" stroke-width="2" />
+                    <path d="M13.5 26V19.5C13.5 18 14.6 17 16 17C17.4 17 18.5 18 18.5 19.5V26" stroke="#15803d" stroke-width="2" />
+                </svg>
+                <div>
+                    <div class="vibe-title">🕌 عمود اليوم: الصلاة والقرآن</div>
+                    <div class="vibe-sub">البركة تبدأ من صلاتك ووردك اليومي</div>
+                </div>
+            </div>
+            <div class="vibe-card code">
+                <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                    <rect x="4" y="6" width="24" height="17" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" />
+                    <path d="M11 12L8.5 14.5L11 17M21 12L23.5 14.5L21 17M17 11L15 18" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <div>
+                    <div class="vibe-title">💻 صناعة المستقبل: C# & .NET</div>
+                    <div class="vibe-sub">كل سطر كود تكتبه يقرّبك من شغلك وحلمك</div>
+                </div>
+            </div>
+            <div class="vibe-card travel">
+                <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="16" r="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+                    <path d="M21 11L17.5 17.5L11 21L14.5 14.5L21 11Z" fill="#0284c7" />
+                </svg>
+                <div>
+                    <div class="vibe-title">✈️ الطريق للسفر والتميّز</div>
+                    <div class="vibe-sub">السفر والشغل المحترم محتاجين تعب النهاردة</div>
+                </div>
+            </div>
+        </section>
 
         <!-- KPI Summary Bar -->
         <section class="kpi-grid hide-in-lock">
             <div class="kpi-card">
-                <div class="kpi-label"><span>نقاط اليوم</span><span>TODAY_XP</span></div>
+                <div class="kpi-label"><span>⚡ نقاط اليوم</span><span>TODAY_XP</span></div>
                 <div class="kpi-value" id="todayXpEl">0 XP</div>
                 <div class="kpi-sub lost-xp" id="lostXpEl">متبقي 235 XP بتضيع منك النهاردة</div>
             </div>
             <div class="kpi-card">
-                <div class="kpi-label"><span>نقاط الشهر</span><span>MONTH_XP</span></div>
+                <div class="kpi-label"><span>🌿 نقاط الشهر</span><span>MONTH_XP</span></div>
                 <div class="kpi-value" id="monthXpEl">0 XP</div>
                 <div class="kpi-sub" id="activeDaysEl">0 أيام نشطة هذا الشهر</div>
             </div>
             <div class="kpi-card">
-                <div class="kpi-label"><span>سلسلة الالتزام</span><span>STREAK</span></div>
-                <div class="kpi-value" id="streakEl">0 يوم</div>
+                <div class="kpi-label"><span>🔥 سلسلة الالتزام</span><span>STREAK</span></div>
+                <div class="kpi-value" id="streakEl">🔥 0 يوم</div>
                 <div class="kpi-sub">تستمر مع الإنجاز ≥80% أو الاستثناء</div>
             </div>
             <div class="kpi-card">
-                <div class="kpi-label"><span>أيام القمة (100%)</span><span>CROWN</span></div>
-                <div class="kpi-value" id="perfectDaysEl">0</div>
+                <div class="kpi-label"><span>👑 أيام القمة (100%)</span><span>CROWN</span></div>
+                <div class="kpi-value" id="perfectDaysEl">👑 0</div>
                 <div class="kpi-sub">أتمّ 100% من مهامك لرفع الرصيد</div>
             </div>
         </section>
@@ -977,8 +1100,8 @@
             <div>
                 <section class="card">
                     <div class="card-header">
-                        <div class="card-title">مهام اليوم والالتزامات</div>
-                        <div style="font-size:0.85rem; font-weight:700; color:var(--plant);" id="tasksPercentEl">0% (0 من 9)</div>
+                        <div class="card-title">📋 مهام اليوم والالتزامات</div>
+                        <div style="font-size:0.85rem; font-weight:800; color:var(--plant);" id="tasksPercentEl">0% (0 من 9)</div>
                     </div>
 
                     <div class="progress-track">
@@ -986,10 +1109,10 @@
                     </div>
 
                     <div class="filter-pills" id="filterTabsEl">
-                        <button class="pill active" data-cat="الكل">الكل</button>
-                        <button class="pill" data-cat="العبادات">العبادات</button>
-                        <button class="pill" data-cat="المذاكرة والتطوير">المذاكرة والتطوير</button>
-                        <button class="pill" data-cat="الانضباط">الانضباط</button>
+                        <button class="pill active" data-cat="الكل">✨ الكل</button>
+                        <button class="pill" data-cat="العبادات">🕌 العبادات</button>
+                        <button class="pill" data-cat="المذاكرة والتطوير">💻 المذاكرة والتطوير</button>
+                        <button class="pill" data-cat="الانضباط">🔥 الانضباط</button>
                     </div>
 
                     <div class="task-list" id="taskListEl"></div>
@@ -997,9 +1120,9 @@
                     <form class="add-task-box" id="addTaskForm">
                         <input type="text" class="input" id="newTaskTitle" placeholder="أضف مهمة جديدة..." style="flex:2; min-width:160px;" required />
                         <select class="input" id="newTaskCategory">
-                            <option value="المذاكرة والتطوير">المذاكرة والتطوير</option>
-                            <option value="العبادات">العبادات</option>
-                            <option value="الانضباط">الانضباط</option>
+                            <option value="المذاكرة والتطوير">💻 المذاكرة والتطوير</option>
+                            <option value="العبادات">🕌 العبادات</option>
+                            <option value="الانضباط">🔥 الانضباط</option>
                         </select>
                         <input type="number" class="input" id="newTaskXp" value="20" min="5" max="200" step="5" style="width:78px;" title="نقاط XP" />
                         <button type="submit" class="btn btn-primary">+ إضافة</button>
@@ -1008,16 +1131,16 @@
                     <!-- Smart Daily Notification Schedule (Max 3/Day: Morning + Night + 1 Alert) -->
                     <div class="notif-schedule-box hide-in-lock">
                         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                            <span style="font-size:0.84rem; font-weight:800; color:var(--text);">جدولة الإشعارات الذكية (حد أقصى 3 يوميًا)</span>
+                            <span style="font-size:0.84rem; font-weight:800; color:var(--text);">🔔 جدولة الإشعارات الذكية (حد أقصى 3 يوميًا)</span>
                             <span class="cat-tag" id="notifQuotaBadge">إشعارات اليوم: 0 / 3</span>
                         </div>
 
                         <div class="notif-row">
-                            <label>إشعار الصباح: <input type="time" class="notif-time-input" id="morningNotifTime" value="08:00" /></label>
-                            <label>إشعار الليل: <input type="time" class="notif-time-input" id="nightNotifTime" value="20:30" /></label>
+                            <label>🌅 إشعار الصباح: <input type="time" class="notif-time-input" id="morningNotifTime" value="08:00" /></label>
+                            <label>🌙 إشعار الليل: <input type="time" class="notif-time-input" id="nightNotifTime" value="20:30" /></label>
                             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                                <button type="button" class="btn" id="testMorningBtn" style="padding:4px 9px; font-size:0.75rem;">تجربة الصباح</button>
-                                <button type="button" class="btn" id="testNightBtn" style="padding:4px 9px; font-size:0.75rem;">تجربة الليل</button>
+                                <button type="button" class="btn" id="testMorningBtn" style="padding:4px 9px; font-size:0.75rem;">🌅 تجربة الصباح</button>
+                                <button type="button" class="btn" id="testNightBtn" style="padding:4px 9px; font-size:0.75rem;">🌙 تجربة الليل</button>
                             </div>
                         </div>
                         <div class="notif-hint">
@@ -1032,8 +1155,8 @@
                 <!-- Deep Work Pomodoro + Scratchpad -->
                 <section class="card">
                     <div class="card-header">
-                        <div class="card-title">مؤقت التركيز (Deep Work)</div>
-                        <span class="xp-tag">+25 XP للجلسة</span>
+                        <div class="card-title">⏱️ مؤقت التركيز (Deep Work)</div>
+                        <span class="xp-tag">⚡ +25 XP للجلسة</span>
                     </div>
 
                     <div class="timer-box">
@@ -1045,15 +1168,15 @@
                             <button class="pill" data-mins="10" data-label="استراحة قصيرة">10 د راحة</button>
                         </div>
                         <div class="timer-controls">
-                            <button class="btn btn-primary" id="startPauseBtn">ابدأ الجلسة</button>
-                            <button class="btn" id="resetTimerBtn">إعادة ضبط</button>
+                            <button class="btn btn-primary" id="startPauseBtn">🚀 ابدأ الجلسة</button>
+                            <button class="btn" id="resetTimerBtn">🔄 إعادة ضبط</button>
                         </div>
                     </div>
 
                     <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
                         <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <span style="font-size:0.82rem; font-weight:700; color:var(--text-muted);">تفريغ الأفكار المشتتة (يحفظ تلقائياً)</span>
-                            <button class="btn" id="clearPadBtn" style="padding:3px 8px; font-size:0.75rem;">مسح</button>
+                            <span style="font-size:0.82rem; font-weight:700; color:var(--text-muted);">📝 تفريغ الأفكار المشتتة (يحفظ تلقائياً)</span>
+                            <button class="btn" id="clearPadBtn" style="padding:3px 8px; font-size:0.75rem;">🗑️ مسح</button>
                         </div>
                         <textarea class="scratchpad" id="scratchpadEl" placeholder="اكتب أي فكرة أو مهمة تيجي في بالك وقت المذاكرة عشان متفتحش الموبايل وتكمل تركيز..."></textarea>
                     </div>
@@ -1062,10 +1185,10 @@
                 <!-- 14-Day Contrasting Daily Growth Dose -->
                 <section class="card hide-in-lock">
                     <div class="card-header">
-                        <div class="card-title">جرعة التطوير اليومية</div>
+                        <div class="card-title">🌱 جرعة التطوير اليومية</div>
                         <div style="display:flex; align-items:center; gap:6px;">
-                            <span class="cat-tag" id="doseDayBadge">Day 1/14</span>
-                            <button class="btn" id="shuffleDoseBtn" style="padding:4px 9px; font-size:0.76rem;">تبديل</button>
+                            <span class="cat-tag cat-code" id="doseDayBadge">Day 1/14</span>
+                            <button class="btn" id="shuffleDoseBtn" style="padding:4px 9px; font-size:0.76rem;">🔀 تبديل</button>
                         </div>
                     </div>
                     <div id="doseContainer"></div>
@@ -1074,25 +1197,25 @@
                 <!-- Weekly Analytics & Monthly Progress Grid -->
                 <section class="card hide-in-lock">
                     <div class="card-header">
-                        <div class="card-title" id="monthTitleEl">سجل التقدم الشهري</div>
+                        <div class="card-title" id="monthTitleEl">📅 سجل التقدم الشهري</div>
                     </div>
 
                     <!-- 7-Day Mini Chart & Weakest Habit Detector -->
                     <div class="analytics-box">
                         <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; color:var(--text-muted);">
-                            <span>أداء آخر 7 أيام</span>
-                            <span>الهدف: 100%</span>
+                            <span>📊 أداء آخر 7 أيام</span>
+                            <span>👑 الهدف: 100%</span>
                         </div>
                         <div class="week-bars" id="weekBarsEl"></div>
-                        <div class="weak-habit-line" id="weakHabitEl">نقطة ضعفك الحالية: جاري التحليل...</div>
+                        <div class="weak-habit-line" id="weakHabitEl">⚠️ نقطة ضعفك الحالية: جاري التحليل...</div>
                     </div>
 
                     <div class="calendar-grid" id="calendarGridEl"></div>
                     <div class="legend">
-                        <span>متكامل 100%</span>
-                        <span>إنجاز جيد (≥50%)</span>
-                        <span>يوم استثناء</span>
-                        <span>لم يكتمل</span>
+                        <span>🟢 متكامل 100%</span>
+                        <span>🔵 إنجاز جيد (≥50%)</span>
+                        <span>🟡 يوم استثناء</span>
+                        <span>⚪ لم يكتمل</span>
                     </div>
                     <div class="day-detail" id="dayDetailEl">اضغط على أي مربع يوم فوق لعرض ملخص إنجازه.</div>
                 </section>
@@ -1103,14 +1226,14 @@
     <div class="app-toast" id="appToastEl"></div>
 
     <footer class="hide-in-lock">
-        <div>نظام الانضباط الشخصي • مصمم للإنجاز الحقيقي بدون أعذار</div>
+        <div>🌱 نظام الانضباط الشخصي • صلاتك أولًا، كودك وحلمك في قلبك</div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button class="btn" id="exportBtn">حفظ نسخة احتياطية</button>
+            <button class="btn" id="exportBtn">💾 حفظ نسخة احتياطية</button>
             <label class="btn" style="cursor:pointer;">
-                استعادة نسخة
+                📂 استعادة نسخة
                 <input type="file" id="importInput" accept=".json" style="display:none;" />
             </label>
-            <button class="btn" id="resetDefaultTasksBtn">استعادة المهام الافتراضية</button>
+            <button class="btn" id="resetDefaultTasksBtn">♻️ استعادة المهام الافتراضية</button>
         </div>
     </footer>
 
@@ -1118,13 +1241,13 @@
     <div class="modal-backdrop" id="summaryModal">
         <div class="modal-card">
             <div class="card-header">
-                <div class="card-title">بطاقة إنجاز اليوم</div>
+                <div class="card-title">🏆 بطاقة إنجاز اليوم</div>
                 <button class="btn" id="closeModalBtn">✕</button>
             </div>
             <canvas id="achievementCanvas" width="800" height="440" style="width:100%; height:auto; border-radius:12px; border:1px solid #e2e8f0; margin-bottom:12px; display:block;"></canvas>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
                 <span style="font-size:0.78rem; color:var(--text-muted);">شارك بطاقتك كدليل التزام يومي</span>
-                <button class="btn btn-primary" id="downloadCardBtn">تحميل البطاقة كصورة PNG</button>
+                <button class="btn btn-primary" id="downloadCardBtn">⬇️ تحميل البطاقة كصورة PNG</button>
             </div>
         </div>
     </div>
@@ -1136,6 +1259,19 @@
 
                     // الحد الأقصى للإشعارات المسموح بها في اليوم الواحد (إشعار صباح + إشعار ليل + تنبيه مهم واحد)
                     const MAX_DAILY_NOTIFICATIONS = 3;
+
+                    const REALITY_QUOTES = [
+                        { badge: "🔥 صدمة الواقع", text: "أنت مش موجود ولا إيه؟ لازم تشتغل وتطوّر نفسك عشان تسافر وتوصل للي بتتمناه!" },
+                        { badge: "✈️ حلم السفر والشغل", text: "السفر والفرص القوية مش بتيجي بالصدفة.. بتيجي للي تعب وذاكر وبنى مهارة حقيقية." },
+                        { badge: "💻 واقع المبرمجين", text: "في ناس دلوقتي بتبني مشاريع حقيقية وتكتب كود نظيف كل يوم.. وأنت عاجبك وضعك؟" },
+                        { badge: "🕌 البداية الصح", text: "صلاتك ووردك في مكانهم؟ لو ظبطت علاقتك بربنا هتلاقي البركة والفتح في وقتك ومذاكرتك." },
+                        { badge: "⚡ سؤال صريح", text: "لو فضلت بنفس المجهود ده بعد 6 شهور.. هتكون فخور بنفسك ولا ندمان على الوقت اللي ضاع؟" },
+                        { badge: "🚀 طريق التطوير", text: "تطوير نفسك في .NET والبرمجة واللغة مش رفاهية.. ده تذكرتك لمكان وشغل يليق بيك." },
+                        { badge: "🔥 كسر الكسل", text: "الأعذار مريحة في اللحظة دي لكنها غالية جدًا على المدى الطويل.. قم افتح الكود واشتغل!" },
+                        { badge: "👑 معيار التميّز", text: "اللي عايز يعيش حياة مختلفة لازم يشتغل بطريقة مختلفة عن اللي بيضيع وقته في الفرجة." },
+                        { badge: "⏰ قيمة الساعة", text: "الساعة اللي بتعدي وأنت بتأجل مش بترجع.. استثمرها في حاجة ترفع قيمتك السوقية." },
+                        { badge: "💪 اصحى لحلمك", text: "حلم السفر والشغل المحترم محتاج انضباط يومي مش حماس ساعة وتأجيل باقي اليوم!" }
+                    ];
 
                     const DEFAULT_TASKS = [
                         { id: "t1", title: "صلاة الفجر", category: "العبادات", xp: 20, checked: false, isDefault: true },
@@ -1151,60 +1287,60 @@
 
                     const DOSE_BANK = [
                         {
-                            tech: { tag: "برمجة & Clean Code", title: "مبدأ المسؤولية الواحدة (SRP) في C#", desc: "فيديو 8 دقائق يشرح كيف تقسم الكلاسات الضخمة في .NET لكلاسات نظيفة سهلة الصيانة.", url: "https://www.youtube.com/results?search_query=Single+Responsibility+Principle+C%23" },
-                            soft: { tag: "إنجليزي وتواصل", title: "قاعدة التحدث بثقة في المقابلات التقنية", desc: "استخدم صيغة STAR (الموقف، المهمة، الإجراء، النتيجة) عند شرح أي مشروع برمجي بالإنجليزية في 60 ثانية.", url: "https://www.youtube.com/results?search_query=STAR+method+software+engineer+interview" }
+                            tech: { tag: "💻 برمجة & Clean Code", title: "مبدأ المسؤولية الواحدة (SRP) في C#", desc: "فيديو 8 دقائق يشرح كيف تقسم الكلاسات الضخمة في .NET لكلاسات نظيفة سهلة الصيانة.", url: "https://www.youtube.com/results?search_query=Single+Responsibility+Principle+C%23" },
+                            soft: { tag: "🌍 إنجليزي وتواصل", title: "قاعدة التحدث بثقة في المقابلات التقنية", desc: "استخدم صيغة STAR (الموقف، المهمة، الإجراء، النتيجة) عند شرح أي مشروع برمجي بالإنجليزية في 60 ثانية.", url: "https://www.youtube.com/results?search_query=STAR+method+software+engineer+interview" }
                         },
                         {
-                            soft: { tag: "تفكير منطقي", title: "مغالطة التكلفة الغارقة (Sunk Cost Fallacy)", desc: "لا تستمر في طريق أو كود خاطئ لمجرد أنك أضعت فيه ساعات؛ القرار الصح يُبنى على القيمة القادمة لا الماضية.", url: "https://www.youtube.com/results?search_query=sunk+cost+fallacy+explained+arabic" },
-                            tech: { tag: "أدوات AI & OpenCode", title: "كتابة برومبت هندسي دقيق لمساعدات الكود", desc: "حدد دائماً الملفات المستهدفة، النتيجة المتوقعة، وشرط التحقق قبل الطلب لتجنب تعديلات عشوائية.", url: "https://www.youtube.com/results?search_query=prompt+engineering+for+developers" }
+                            soft: { tag: "🧠 تفكير منطقي", title: "مغالطة التكلفة الغارقة (Sunk Cost Fallacy)", desc: "لا تستمر في طريق أو كود خاطئ لمجرد أنك أضعت فيه ساعات؛ القرار الصح يُبنى على القيمة القادمة لا الماضية.", url: "https://www.youtube.com/results?search_query=sunk+cost+fallacy+explained+arabic" },
+                            tech: { tag: "⚡ أدوات AI & OpenCode", title: "كتابة برومبت هندسي دقيق لمساعدات الكود", desc: "حدد دائماً الملفات المستهدفة، النتيجة المتوقعة، وشرط التحقق قبل الطلب لتجنب تعديلات عشوائية.", url: "https://www.youtube.com/results?search_query=prompt+engineering+for+developers" }
                         },
                         {
-                            tech: { tag: "كتابة سريعة Touch Typing", title: "تمرين 10 دقائق على صف الارتكاز والرموز البرمجية", desc: "تدرب على كتابة الأقواس {} [] ; بدون النظر للكيبورد لرفع سرعتك لـ 60+ كلمة/دقيقة.", url: "https://www.keybr.com/" },
-                            soft: { tag: "تنظيم وقت", title: "قاعدة الـ 2 دقيقة لكسر التسويف", desc: "أي مهمة تستغرق أقل من دقيقتين نفذها فوراً، وأي مهمة كبيرة ابدأ بأول 5 دقائق فيها فقط.", url: "https://www.youtube.com/results?search_query=two+minute+rule+productivity" }
+                            tech: { tag: "⌨️ كتابة سريعة Touch Typing", title: "تمرين 10 دقائق على صف الارتكاز والرموز البرمجية", desc: "تدرب على كتابة الأقواس {} [] ; بدون النظر للكيبورد لرفع سرعتك لـ 60+ كلمة/دقيقة.", url: "https://www.keybr.com/" },
+                            soft: { tag: "🎯 تنظيم وقت", title: "قاعدة الـ 2 دقيقة لكسر التسويف", desc: "أي مهمة تستغرق أقل من دقيقتين نفذها فوراً، وأي مهمة كبيرة ابدأ بأول 5 دقائق فيها فقط.", url: "https://www.youtube.com/results?search_query=two+minute+rule+productivity" }
                         },
                         {
-                            soft: { tag: "إنجليزي وقواعد", title: "الفرق العملي بين Present Perfect و Past Simple", desc: "استخدم Past Simple لحدث انتهى بوقت محدد (I deployed yesterday)، وPresent Perfect لخبرة مستمرة (I have built 5 APIs).", url: "https://www.youtube.com/results?search_query=present+perfect+vs+past+simple" },
-                            tech: { tag: "هندسة البرمجيات", title: "فهم LINQ في .NET: الفرق بين IEnumerable و IQueryable", desc: "فيديو سريع يوضح متى يتم تنفيذ الاستعلام في الذاكرة ومتى يتحول لـ SQL في قاعدة البيانات.", url: "https://www.youtube.com/results?search_query=IEnumerable+vs+IQueryable+C%23" }
+                            soft: { tag: "🌍 إنجليزي وقواعد", title: "الفرق العملي بين Present Perfect و Past Simple", desc: "استخدم Past Simple لحدث انتهى بوقت محدد (I deployed yesterday)، وPresent Perfect لخبرة مستمرة (I have built 5 APIs).", url: "https://www.youtube.com/results?search_query=present+perfect+vs+past+simple" },
+                            tech: { tag: "💻 هندسة البرمجيات", title: "فهم LINQ في .NET: الفرق بين IEnumerable و IQueryable", desc: "فيديو سريع يوضح متى يتم تنفيذ الاستعلام في الذاكرة ومتى يتحول لـ SQL في قاعدة البيانات.", url: "https://www.youtube.com/results?search_query=IEnumerable+vs+IQueryable+C%23" }
                         },
                         {
-                            tech: { tag: "Git & GitHub", title: "احتراف فروع Git وحل التعارضات بهدوء", desc: "تعلم كيف تحافظ على نظافة سجل الـ Commits وتستخدم الفروع لتجربة الميزات الجديدة بأمان.", url: "https://www.youtube.com/results?search_query=git+branching+and+merging+arabic" },
-                            soft: { tag: "تفكير منطقي", title: "التفكير من المبادئ الأولى (First Principles)", desc: "فكك أي مشكلة معقدة لحقائقها الأساسية بدلاً من تقليد الحلول الجاهزة.", url: "https://www.youtube.com/results?search_query=first+principles+thinking+arabic" }
+                            tech: { tag: "🌿 Git & GitHub", title: "احتراف فروع Git وحل التعارضات بهدوء", desc: "تعلم كيف تحافظ على نظافة سجل الـ Commits وتستخدم الفروع لتجربة الميزات الجديدة بأمان.", url: "https://www.youtube.com/results?search_query=git+branching+and+merging+arabic" },
+                            soft: { tag: "🧠 تفكير منطقي", title: "التفكير من المبادئ الأولى (First Principles)", desc: "فكك أي مشكلة معقدة لحقائقها الأساسية بدلاً من تقليد الحلول الجاهزة.", url: "https://www.youtube.com/results?search_query=first+principles+thinking+arabic" }
                         },
                         {
-                            soft: { tag: "تنظيم وقت", title: "مصفوفة أيزنهاور للأولويات", desc: "فرق بين المهم والعاجل؛ مذاكرة البرمجة والكلية مهام مهمة وغير عاجلة—لو أهملتها ستتحول لأزمات.", url: "https://www.youtube.com/results?search_query=eisenhower+matrix+arabic" },
-                            tech: { tag: "قواعد البيانات SQL", title: "تحسين سرعة الاستعلامات باستخدام Indexes", desc: "فيديو 10 دقائق يشرح متى تضيف Index ومتى يبطئ عمليات الإضافة والتعديل.", url: "https://www.youtube.com/results?search_query=sql+indexes+explained+arabic" }
+                            soft: { tag: "🎯 تنظيم وقت", title: "مصفوفة أيزنهاور للأولويات", desc: "فرق بين المهم والعاجل؛ مذاكرة البرمجة والكلية مهام مهمة وغير عاجلة—لو أهملتها ستتحول لأزمات.", url: "https://www.youtube.com/results?search_query=eisenhower+matrix+arabic" },
+                            tech: { tag: "🗄️ قواعد البيانات SQL", title: "تحسين سرعة الاستعلامات باستخدام Indexes", desc: "فيديو 10 دقائق يشرح متى تضيف Index ومتى يبطئ عمليات الإضافة والتعديل.", url: "https://www.youtube.com/results?search_query=sql+indexes+explained+arabic" }
                         },
                         {
-                            tech: { tag: "برمجة & APIs", title: "أفضل ممارسات تصميم RESTful APIs", desc: "استخدام أكواد الحالة الصحيحة (200, 201, 400, 404) وتسمية المسارات باحترافية.", url: "https://www.youtube.com/results?search_query=rest+api+best+practices" },
-                            soft: { tag: "إنجليزي وتواصل", title: "10 مصطلحات إنجليزية يومية في اجتماعات المبرمجين", desc: "تعلم معنى Deploy, Rollback, Bottleneck, Edge case, Refactor وكيفية نطقها بدقة.", url: "https://www.youtube.com/results?search_query=english+vocabulary+for+software+developers" }
+                            tech: { tag: "🔌 برمجة & APIs", title: "أفضل ممارسات تصميم RESTful APIs", desc: "استخدام أكواد الحالة الصحيحة (200, 201, 400, 404) وتسمية المسارات باحترافية.", url: "https://www.youtube.com/results?search_query=rest+api+best+practices" },
+                            soft: { tag: "🌍 إنجليزي وتواصل", title: "10 مصطلحات إنجليزية يومية في اجتماعات المبرمجين", desc: "تعلم معنى Deploy, Rollback, Bottleneck, Edge case, Refactor وكيفية نطقها بدقة.", url: "https://www.youtube.com/results?search_query=english+vocabulary+for+software+developers" }
                         },
                         {
-                            soft: { tag: "تفكير منطقي", title: "تحيز التأكيد (Confirmation Bias)", desc: "عند البحث عن خطأ (Bug)، لا تفترض أن دالتك سليمة؛ اختبر الفرضية التي تثبت خطأك أولاً.", url: "https://www.youtube.com/results?search_query=confirmation+bias+arabic" },
-                            tech: { tag: "أمن المعلومات", title: "حماية التطبيقات من SQL Injection و XSS", desc: "كيف تؤمّن مدخلات المستخدمين في تطبيقات الـ Backend والواجهات الأمامية.", url: "https://www.youtube.com/results?search_query=sql+injection+and+xss+explained+arabic" }
+                            soft: { tag: "🧠 تفكير منطقي", title: "تحيز التأكيد (Confirmation Bias)", desc: "عند البحث عن خطأ (Bug)، لا تفترض أن دالتك سليمة؛ اختبر الفرضية التي تثبت خطأك أولاً.", url: "https://www.youtube.com/results?search_query=confirmation+bias+arabic" },
+                            tech: { tag: "🛡️ أمن المعلومات", title: "حماية التطبيقات من SQL Injection و XSS", desc: "كيف تؤمّن مدخلات المستخدمين في تطبيقات الـ Backend والواجهات الأمامية.", url: "https://www.youtube.com/results?search_query=sql+injection+and+xss+explained+arabic" }
                         },
                         {
-                            tech: { tag: "كتابة سريعة Touch Typing", title: "اختبار سرعة 3 دقائق بدون أخطاء إملائية", desc: "الدقة أهم من السرعة؛ استهدف دقة 97% أولاً وستزيد سرعتك تلقائياً.", url: "https://monkeytype.com/" },
-                            soft: { tag: "تنظيم وقت", title: "حماية ساعات الذروة الذهنية (Deep Work Blocks)", desc: "خصص أقوى 3 ساعات في يومك للبرمجة الصعبة قبل فتح أي رسائل أو سوشيال ميديا.", url: "https://www.youtube.com/results?search_query=deep+work+cal+newport+arabic" }
+                            tech: { tag: "⌨️ كتابة سريعة Touch Typing", title: "اختبار سرعة 3 دقائق بدون أخطاء إملائية", desc: "الدقة أهم من السرعة؛ استهدف دقة 97% أولاً وستزيد سرعتك تلقائياً.", url: "https://monkeytype.com/" },
+                            soft: { tag: "🎯 تنظيم وقت", title: "حماية ساعات الذروة الذهنية (Deep Work Blocks)", desc: "خصص أقوى 3 ساعات في يومك للبرمجة الصعبة قبل فتح أي رسائل أو سوشيال ميديا.", url: "https://www.youtube.com/results?search_query=deep+work+cal+newport+arabic" }
                         },
                         {
-                            soft: { tag: "إنجليزي وتواصل", title: "كتابة رسائل بريد وعروض احترافية للعملاء", desc: "كيف تختصر رسالتك وتوضح القيمة للعميل في 4 أسطر واضحة ومباشرة.", url: "https://www.youtube.com/results?search_query=professional+email+writing+english" },
-                            tech: { tag: "برمجة & Clean Code", title: "تجنب الكود المتداخل (Nested Ifs) بـ Guard Clauses", desc: "اخرج من الدالة مبكراً عند تحقق شروط الخطأ لجعل الكود يُقرأ كقصة واضحة.", url: "https://www.youtube.com/results?search_query=guard+clauses+clean+code" }
+                            soft: { tag: "🌍 إنجليزي وتواصل", title: "كتابة رسائل بريد وعروض احترافية للعملاء", desc: "كيف تختصر رسالتك وتوضح القيمة للعميل في 4 أسطر واضحة ومباشرة.", url: "https://www.youtube.com/results?search_query=professional+email+writing+english" },
+                            tech: { tag: "💻 برمجة & Clean Code", title: "تجنب الكود المتداخل (Nested Ifs) بـ Guard Clauses", desc: "اخرج من الدالة مبكراً عند تحقق شروط الخطأ لجعل الكود يُقرأ كقصة واضحة.", url: "https://www.youtube.com/results?search_query=guard+clauses+clean+code" }
                         },
                         {
-                            tech: { tag: "أدوات AI & الإنتاجية", title: "استخدام الذكاء الاصطناعي في كتابة Unit Tests", desc: "كيف تولد حالات اختبار للحالات الحدية (Edge Cases) بسرعة وتحافظ على جودة مشروعك.", url: "https://www.youtube.com/results?search_query=ai+unit+testing+developers" },
-                            soft: { tag: "تفكير منطقي", title: "قاعدة 80/20 (مبدأ باريتو) في التعلم", desc: "20% من المفاهيم البرمجية تستخدمها في 80% من مشاريعك الحقيقية—أتقنها بعمق.", url: "https://www.youtube.com/results?search_query=pareto+principle+80+20+arabic" }
+                            tech: { tag: "⚡ أدوات AI & الإنتاجية", title: "استخدام الذكاء الاصطناعي في كتابة Unit Tests", desc: "كيف تولد حالات اختبار للحالات الحدية (Edge Cases) بسرعة وتحافظ على جودة مشروعك.", url: "https://www.youtube.com/results?search_query=ai+unit+testing+developers" },
+                            soft: { tag: "🧠 تفكير منطقي", title: "قاعدة 80/20 (مبدأ باريتو) في التعلم", desc: "20% من المفاهيم البرمجية تستخدمها في 80% من مشاريعك الحقيقية—أتقنها بعمق.", url: "https://www.youtube.com/results?search_query=pareto+principle+80+20+arabic" }
                         },
                         {
-                            soft: { tag: "تنظيم وقت", title: "المراجعة الأسبوعية لمدة 15 دقيقة", desc: "راجع ما أنجزته هذا الأسبوع وحدد أهم 3 أهداف للأسبوع القادم قبل بدايته.", url: "https://www.youtube.com/results?search_query=weekly+review+productivity+arabic" },
-                            tech: { tag: "هندسة البرمجيات", title: "مفهوم Dependency Injection في ASP.NET Core", desc: "فهم Lifetimes الثلاثة (Transient, Scoped, Singleton) بشكل عملي.", url: "https://www.youtube.com/results?search_query=dependency+injection+asp.net+core+arabic" }
+                            soft: { tag: "🎯 تنظيم وقت", title: "المراجعة الأسبوعية لمدة 15 دقيقة", desc: "راجع ما أنجزته هذا الأسبوع وحدد أهم 3 أهداف للأسبوع القادم قبل بدايته.", url: "https://www.youtube.com/results?search_query=weekly+review+productivity+arabic" },
+                            tech: { tag: "💻 هندسة البرمجيات", title: "مفهوم Dependency Injection في ASP.NET Core", desc: "فهم Lifetimes الثلاثة (Transient, Scoped, Singleton) بشكل عملي.", url: "https://www.youtube.com/results?search_query=dependency+injection+asp.net+core+arabic" }
                         },
                         {
-                            tech: { tag: "قواعد البيانات", title: "فهم العلاقات والـ Normalization في قواعد البيانات", desc: "كيف تصمم جداول مترابطة بدون تكرار بيانات أو مشاكل في التحديث.", url: "https://www.youtube.com/results?search_query=database+normalization+arabic" },
-                            soft: { tag: "إنجليزي وقواعد", title: "الربط بين الجمل باستخدام Connectors احترافية", desc: "استبدل التكرار بكلمات مثل However, Therefore, Furthermore, Consequently.", url: "https://www.youtube.com/results?search_query=linking+words+in+english" }
+                            tech: { tag: "🗄️ قواعد البيانات", title: "فهم العلاقات والـ Normalization في قواعد البيانات", desc: "كيف تصمم جداول مترابطة بدون تكرار بيانات أو مشاكل في التحديث.", url: "https://www.youtube.com/results?search_query=database+normalization+arabic" },
+                            soft: { tag: "🌍 إنجليزي وقواعد", title: "الربط بين الجمل باستخدام Connectors احترافية", desc: "استبدل التكرار بكلمات مثل However, Therefore, Furthermore, Consequently.", url: "https://www.youtube.com/results?search_query=linking+words+in+english" }
                         },
                         {
-                            soft: { tag: "تفكير منطقي", title: "التفكير العكسي (Inversion Mental Model)", desc: "بدلاً من سؤال كيف أنجح، اسأل: ما الأشياء التي تضمن فشلي اليوم؟ وتجنبها فوراً.", url: "https://www.youtube.com/results?search_query=inversion+mental+model" },
-                            tech: { tag: "كتابة سريعة & اختصارات", title: "أهم 15 اختصار كيبورد في Visual Studio", desc: "وفر عشرات الدقائق يومياً بالتحكم الكامل في الكود بدون لمس الماوس.", url: "https://www.youtube.com/results?search_query=visual+studio+keyboard+shortcuts" }
+                            soft: { tag: "🧠 تفكير منطقي", title: "التفكير العكسي (Inversion Mental Model)", desc: "بدلاً من سؤال كيف أنجح، اسأل: ما الأشياء التي تضمن فشلي اليوم؟ وتجنبها فوراً.", url: "https://www.youtube.com/results?search_query=inversion+mental+model" },
+                            tech: { tag: "⌨️ كتابة سريعة & اختصارات", title: "أهم 15 اختصار كيبورد في Visual Studio", desc: "وفر عشرات الدقائق يومياً بالتحكم الكامل في الكود بدون لمس الماوس.", url: "https://www.youtube.com/results?search_query=visual+studio+keyboard+shortcuts" }
                         }
                     ];
 
@@ -1262,6 +1398,7 @@
                             penaltyXp: Number(src.penaltyXp) || 0,
                             lastPenaltyMessage: typeof src.lastPenaltyMessage === "string" ? src.lastPenaltyMessage : "",
                             isExcuseToday: Boolean(src.isExcuseToday),
+                            quoteIndex: Number.isInteger(src.quoteIndex) ? ((src.quoteIndex % REALITY_QUOTES.length) + REALITY_QUOTES.length) % REALITY_QUOTES.length : 0,
                             doseIndex: typeof src.doseIndex === "number" ? src.doseIndex : ((new Date().getDate() - 1) % DOSE_BANK.length),
                             doseDone: src.doseDone && typeof src.doseDone === "object"
                                 ? { first: Boolean(src.doseDone.first), second: Boolean(src.doseDone.second) }
@@ -1284,7 +1421,7 @@
 
                             if (!normalized.isExcuseToday && prevPercent < 50) {
                                 normalized.penaltyXp += 40;
-                                normalized.lastPenaltyMessage = "تم خصم 40 XP بسبب تقصيرك أمس (< 50%).. عوّضهم النهاردة.";
+                                normalized.lastPenaltyMessage = "⚠️ تم خصم 40 XP بسبب تقصيرك أمس (< 50%).. عوّضهم النهاردة.";
                             } else {
                                 normalized.lastPenaltyMessage = "";
                             }
@@ -1300,6 +1437,8 @@
                             normalized.notifConfig.nightSent = false;
                         }
 
+                        // تغيير الجملة المحفزة في كل مرة يدخل فيها المستخدم على التطبيق
+                        normalized.quoteIndex = (normalized.quoteIndex + 1) % REALITY_QUOTES.length;
                         normalized.lastDate = today;
                         return normalized;
                     }
@@ -1394,7 +1533,7 @@
                     function sendSystemNotification(title, body, options = {}) {
                         const forceBypassQuota = Boolean(options.forceTest);
                         if (!forceBypassQuota && (state.notifConfig.sentTodayCount || 0) >= MAX_DAILY_NOTIFICATIONS) {
-                            showAppToast(`تم الوصول للحد اليومي (${MAX_DAILY_NOTIFICATIONS} إشعارات) لتجنب الإزعاج.`);
+                            showAppToast(`🔕 تم الوصول للحد اليومي (${MAX_DAILY_NOTIFICATIONS} إشعارات) لتجنب الإزعاج.`);
                             return false;
                         }
 
@@ -1404,7 +1543,7 @@
                             updateNotifQuotaBadge();
                         }
 
-                        showAppToast(`${title} — ${body}`);
+                        showAppToast(`🔔 ${title} — ${body}`);
 
                         if (!state.notificationsEnabled || !("Notification" in window) || Notification.permission !== "granted") {
                             return true;
@@ -1434,7 +1573,7 @@
                             state.notifConfig.morningSent = true;
                             saveState();
                             sendSystemNotification(
-                                "إشعار الصباح • بداية يوم منضبط",
+                                "🌅 إشعار الصباح • بداية يوم منضبط",
                                 `ابدأ يومك بهدوء وتركيز: ورد القرآن قبل 1 ظهراً ومهامك (${stats.maxTasksXp} XP متاحة اليوم).`
                             );
                         }
@@ -1444,12 +1583,12 @@
                             saveState();
                             if (stats.percent === 100) {
                                 sendSystemNotification(
-                                    "إشعار الليل • إنجاز 100%",
+                                    "🌙 إشعار الليل • إنجاز 100% 👑",
                                     "ختام ممتاز لليوم! أتممت كل مهامك بنجاح.. ارتاح واستعد لبكرة."
                                 );
                             } else {
                                 sendSystemNotification(
-                                    "إشعار الليل • مراجعة اليوم",
+                                    "🌙 إشعار الليل • مراجعة اليوم 🔥",
                                     `نسبة الإنجاز الآن ${stats.percent}% والمتبقي ${stats.lostXp} XP.. لو فاضل لك مهمة مهمة قفلها قبل نهاية اليوم.`
                                 );
                             }
@@ -1500,11 +1639,11 @@
                         const quranUnchecked = quranTask && !quranTask.checked;
 
                         let target = new Date(now);
-                        let prefix = "متبقي على نهاية اليوم: ";
+                        let prefix = "⏳ متبقي على نهاية اليوم: ";
 
                         if (quranUnchecked && now.getHours() < 13) {
                             target.setHours(13, 0, 0, 0);
-                            prefix = "متبقي على موعد ورد القرآن (1 ظهراً): ";
+                            prefix = "📖 متبقي على موعد ورد القرآن (1 ظهراً): ";
                         } else {
                             target.setHours(23, 59, 59, 999);
                         }
@@ -1514,6 +1653,12 @@
                         const mins = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
                         const secs = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
                         el.textContent = `${prefix}${hrs}:${mins}:${secs}`;
+                    }
+
+                    function getCategoryBadgeClass(category) {
+                        if (category === "العبادات") return "cat-prayer";
+                        if (category === "المذاكرة والتطوير") return "cat-code";
+                        return "cat-disc";
                     }
 
                     function renderHeaderAndKPIs() {
@@ -1536,36 +1681,36 @@
                         });
 
                         const lvlInfo = getCurrentLevelInfo();
-                        document.getElementById("levelBadge").textContent = `Level ${lvlInfo.level} • ${lvlInfo.rank}`;
+                        document.getElementById("levelBadge").textContent = `👑 Level ${lvlInfo.level} • ${lvlInfo.rank}`;
                         document.getElementById("xpProgressFill").style.width = `${Math.round((lvlInfo.currentLevelXp / 250) * 100)}%`;
                         document.getElementById("xpProgressText").textContent = `${lvlInfo.currentLevelXp} / 250 XP`;
 
                         document.getElementById("todayXpEl").textContent = `${stats.totalXp} XP`;
                         const lostEl = document.getElementById("lostXpEl");
                         if (stats.lostXp > 0) {
-                            lostEl.textContent = `متبقي ${stats.lostXp} XP بتضيع منك النهاردة`;
-                            lostEl.style.color = "var(--danger)";
+                            lostEl.textContent = `🔥 متبقي ${stats.lostXp} XP بتضيع منك النهاردة`;
+                            lostEl.style.color = "var(--coral)";
                         } else {
-                            lostEl.textContent = "ممتاز! حصلت كامل نقاط المهام اليوم";
+                            lostEl.textContent = "👑 ممتاز! حصلت كامل نقاط المهام اليوم";
                             lostEl.style.color = "var(--plant)";
                         }
 
                         document.getElementById("monthXpEl").textContent = `${monthXp} XP`;
                         document.getElementById("activeDaysEl").textContent = `${activeDays} أيام نشطة هذا الشهر`;
-                        document.getElementById("streakEl").textContent = `${getStreakCount()} يوم متواصل`;
-                        document.getElementById("perfectDaysEl").textContent = `${perfectDays} يوم`;
+                        document.getElementById("streakEl").textContent = `🔥 ${getStreakCount()} يوم`;
+                        document.getElementById("perfectDaysEl").textContent = `👑 ${perfectDays}`;
 
                         const excuseBtn = document.getElementById("excuseBtn");
                         excuseBtn.classList.toggle("excuse-active", state.isExcuseToday);
-                        excuseBtn.textContent = state.isExcuseToday ? "يوم استثناء مفعّل" : "مشوار / استثناء";
+                        excuseBtn.textContent = state.isExcuseToday ? "🚗 يوم استثناء مفعّل" : "🚗 مشوار / استثناء";
 
                         const notifBtn = document.getElementById("notifBtn");
                         if (state.notificationsEnabled && "Notification" in window && Notification.permission === "granted") {
                             notifBtn.classList.add("active");
-                            notifBtn.textContent = "الإشعارات مفعّلة";
+                            notifBtn.textContent = "🔔 الإشعارات مفعّلة";
                         } else {
                             notifBtn.classList.remove("active");
-                            notifBtn.textContent = "تفعيل الإشعارات";
+                            notifBtn.textContent = "🔔 تفعيل الإشعارات";
                         }
 
                         document.getElementById("morningNotifTime").value = state.notifConfig.morningTime;
@@ -1583,32 +1728,22 @@
                         const banner = document.getElementById("realityBanner");
                         const badge = document.getElementById("realityBadge");
                         const text = document.getElementById("realityText");
-                        const hour = new Date().getHours();
+                        const qItem = REALITY_QUOTES[state.quoteIndex % REALITY_QUOTES.length];
 
                         banner.classList.remove("warning-state", "success-state");
 
                         if (stats.percent === 100) {
                             banner.classList.add("success-state");
-                            badge.textContent = "إنجاز مكتمل";
-                            text.textContent = "أحسنت! أتممت 100% من مهام اليوم بثبات وتركيز.";
+                            badge.textContent = "👑 إنجاز مكتمل 100%";
+                            text.textContent = "أحسنت يا بطل! أتممت 100% من مهام اليوم بثبات وتركيز.. حافظ على القمة!";
                         } else if (state.isExcuseToday) {
                             banner.classList.add("warning-state");
-                            badge.textContent = "يوم استثناء";
-                            text.textContent = "يومك مسجل كاستثناء.. حافظ على أساسياتك ولا تجعل الاستثناء عادة.";
-                        } else if (hour >= 19) {
-                            badge.textContent = "مراجعة المساء";
-                            text.textContent = "الوقت يمضي.. ركّز على إتمام المهام المتبقية قبل نهاية اليوم.";
-                        } else if (stats.percent < 35) {
-                            badge.textContent = "تنبيه التركيز";
-                            text.textContent = "ابدأ بأول خطوة عملية الآن بدلاً من التأجيل؛ الاستمرارية تصنع الفارق.";
-                        } else if (stats.percent < 75) {
-                            banner.classList.add("warning-state");
-                            badge.textContent = "في الطريق";
-                            text.textContent = "أنت في منتصف الطريق.. أكمل بقية المهام للحفاظ على نسقك.";
+                            badge.textContent = "🚗 يوم استثناء";
+                            text.textContent = qItem.text;
                         } else {
-                            banner.classList.add("warning-state");
-                            badge.textContent = "قريب من القمة";
-                            text.textContent = "خطوات قليلة وتقفل اليوم 100%.. استمر بنفس الهدوء والتركيز.";
+                            if (stats.percent >= 50) banner.classList.add("warning-state");
+                            badge.textContent = qItem.badge;
+                            text.textContent = qItem.text;
                         }
                     }
 
@@ -1627,14 +1762,15 @@
                         filtered.forEach(task => {
                             const row = document.createElement("div");
                             row.className = `task-item${task.checked ? " done" : ""}`;
+                            const catClass = getCategoryBadgeClass(task.category);
                             row.innerHTML = `
                                 <div class="task-right">
                                     <div class="checkbox">${task.checked ? "✓" : ""}</div>
                                     <div class="task-title">${escapeHtml(task.title)}</div>
                                 </div>
                                 <div class="task-meta">
-                                    <span class="cat-tag">${escapeHtml(task.category)}</span>
-                                    <span class="xp-tag">+${task.xp} XP</span>
+                                    <span class="cat-tag ${catClass}">${escapeHtml(task.category)}</span>
+                                    <span class="xp-tag">⚡ +${task.xp} XP</span>
                                     ${!task.isDefault ? `<button class="del-task-btn" title="حذف المهمة" data-del="${task.id}">✕</button>` : ""}
                                 </div>
                             `;
@@ -1654,7 +1790,7 @@
                                 const updatedStats = calculateTodayStats();
                                 if (!wasDone && updatedStats.percent === 100) {
                                     playSound("celebrate");
-                                    sendSystemNotification("إنجاز مكتمل 100%", "أتممت جميع مهام اليوم بنجاح وحصلت كامل النقاط.");
+                                    sendSystemNotification("👑 إنجاز مكتمل 100%", "أتممت جميع مهام اليوم بنجاح وحصلت كامل النقاط.");
                                 } else if (!wasDone) {
                                     playSound("tick");
                                 }
@@ -1683,14 +1819,14 @@
                             box.innerHTML = `
                                 <div class="dose-top">
                                     <span class="dose-badge">${escapeHtml(data.tag)}</span>
-                                    <span class="xp-tag">+15 XP</span>
+                                    <span class="xp-tag">⚡ +15 XP</span>
                                 </div>
                                 <div class="dose-title">${escapeHtml(data.title)}</div>
                                 <div class="dose-desc">${escapeHtml(data.desc)}</div>
                                 <div class="dose-actions">
                                     <a class="dose-link" href="${data.url}" target="_blank" rel="noopener">فتح المصدر ↗</a>
                                     <button class="btn ${isDone ? "active" : ""}" data-dose-key="${key}">
-                                        ${isDone ? "تم الإنجاز" : "تمت الاستفادة (+15 XP)"}
+                                        ${isDone ? "✅ تم الإنجاز" : "✨ تمت الاستفادة (+15 XP)"}
                                     </button>
                                 </div>
                             `;
@@ -1734,13 +1870,13 @@
                         const weakEl = document.getElementById("weakHabitEl");
                         const skipEntries = Object.entries(state.taskSkipCounts).sort((a, b) => b[1] - a[1]);
                         if (skipEntries.length > 0 && skipEntries[0][1] > 0) {
-                            weakEl.textContent = `نقطة ضعفك الحالية: "${skipEntries[0][0]}" (تأجلت ${skipEntries[0][1]} مرات)`;
+                            weakEl.textContent = `🔥 نقطة ضعفك الحالية: "${skipEntries[0][0]}" (تأجلت ${skipEntries[0][1]} مرات)`;
                         } else {
                             const uncheckedToday = state.tasks.filter(t => !t.checked);
                             if (uncheckedToday.length > 0) {
-                                weakEl.textContent = `المهمة التالية المقترحة: "${uncheckedToday[0].title}" (+${uncheckedToday[0].xp} XP)`;
+                                weakEl.textContent = `⚡ المهمة التالية المقترحة: "${uncheckedToday[0].title}" (+${uncheckedToday[0].xp} XP)`;
                             } else {
-                                weakEl.textContent = "التزام كامل 100% اليوم بدون تأجيل.";
+                                weakEl.textContent = "👑 التزام كامل 100% اليوم بدون تأجيل.";
                                 weakEl.style.color = "var(--plant)";
                             }
                         }
@@ -1749,7 +1885,7 @@
                         const year = now.getFullYear();
                         const month = now.getMonth();
                         const monthName = now.toLocaleDateString("ar-EG", { month: "long", year: "numeric" });
-                        document.getElementById("monthTitleEl").textContent = `سجل التقدم الشهري (${monthName})`;
+                        document.getElementById("monthTitleEl").textContent = `📅 سجل التقدم الشهري (${monthName})`;
 
                         const daysInMonth = new Date(year, month + 1, 0).getDate();
                         const todayStr = getTodayKey();
@@ -1775,7 +1911,7 @@
                                 if (!rec) {
                                     detail.textContent = `يوم ${key}: لا يوجد نشاط مسجل.`;
                                 } else {
-                                    const statusTxt = rec.percent === 100 ? "يوم متكامل 100%" : rec.excuse ? "يوم استثناء" : `إنجاز ${rec.percent}%`;
+                                    const statusTxt = rec.percent === 100 ? "👑 يوم متكامل 100%" : rec.excuse ? "🚗 يوم استثناء" : `📊 إنجاز ${rec.percent}%`;
                                     detail.textContent = `يوم ${key}: ${statusTxt} • النقاط: ${rec.xp} XP (${rec.done || 0} من ${rec.total || 9} مهام)`;
                                 }
                             });
@@ -1805,22 +1941,22 @@
                         ctx.direction = "rtl";
                         ctx.textAlign = "right";
 
-                        ctx.fillStyle = "#0284c7";
+                        ctx.fillStyle = "#7c3aed";
                         ctx.font = "bold 19px system-ui, Arial";
-                        ctx.fillText("مساعد أحمد الشخصي  |  COMMAND CENTER", 740, 70);
+                        ctx.fillText("🌱 مساعد أحمد الشخصي  |  COMMAND CENTER", 740, 70);
 
                         ctx.fillStyle = "#0f172a";
                         ctx.font = "bold 32px system-ui, Arial";
-                        ctx.fillText(`بطاقة الإنجاز اليومي (${today})`, 740, 118);
+                        ctx.fillText(`🏆 بطاقة الإنجاز اليومي (${today})`, 740, 118);
 
                         ctx.fillStyle = "#15803d";
                         ctx.font = "bold 21px system-ui, Arial";
-                        ctx.fillText(`المستوى: Level ${lvl.level} • ${lvl.rank}`, 740, 160);
+                        ctx.fillText(`👑 المستوى: Level ${lvl.level} • ${lvl.rank}`, 740, 160);
 
                         const boxes = [
-                            { label: "نسبة الإنجاز", val: `${stats.percent}%`, sub: `${stats.doneTasks} من ${stats.totalTasks} مهام`, x: 525 },
-                            { label: "نقاط اليوم", val: `${stats.totalXp} XP`, sub: `الرصيد الصافي: ${lvl.netXp} XP`, x: 288 },
-                            { label: "سلسلة الالتزام", val: `${streak} يوم`, sub: stats.percent === 100 ? "إنجاز كامل" : "مستمر", x: 51 }
+                            { label: "📊 نسبة الإنجاز", val: `${stats.percent}%`, sub: `${stats.doneTasks} من ${stats.totalTasks} مهام`, x: 525 },
+                            { label: "⚡ نقاط اليوم", val: `${stats.totalXp} XP`, sub: `الرصيد الصافي: ${lvl.netXp} XP`, x: 288 },
+                            { label: "🔥 سلسلة الالتزام", val: `${streak} يوم`, sub: stats.percent === 100 ? "إنجاز كامل" : "مستمر", x: 51 }
                         ];
 
                         boxes.forEach(b => {
@@ -1830,7 +1966,7 @@
                             ctx.lineWidth = 1.5;
                             ctx.strokeRect(b.x, 198, 215, 145);
 
-                            ctx.fillStyle = "#64748b";
+                            ctx.fillStyle = "#526071";
                             ctx.font = "bold 16px system-ui, Arial";
                             ctx.fillText(b.label, b.x + 195, 234);
 
@@ -1846,8 +1982,8 @@
                         ctx.fillStyle = "#334155";
                         ctx.font = "bold 18px system-ui, Arial";
                         const quote = stats.percent === 100
-                            ? "« أتممت 100% من التزاماتك اليوم بتركيز وثبات »"
-                            : "« الانضباط اليومي يبني نتائج طويلة المدى »";
+                            ? "« 👑 أتممت 100% من التزاماتك اليوم بتركيز وثبات »"
+                            : "« 🚀 الانضباط اليومي يفتح لك أبواب السفر والتميّز »";
                         ctx.fillText(quote, 740, 388);
                     }
 
@@ -1877,9 +2013,9 @@
                         if (timerInterval) {
                             clearInterval(timerInterval);
                             timerInterval = null;
-                            btn.textContent = "استكمال الجلسة";
+                            btn.textContent = "▶️ استكمال الجلسة";
                         } else {
-                            btn.textContent = "إيقاف مؤقت";
+                            btn.textContent = "⏸️ إيقاف مؤقت";
                             timerInterval = setInterval(() => {
                                 if (timerSeconds > 0) {
                                     timerSeconds--;
@@ -1887,15 +2023,15 @@
                                 } else {
                                     clearInterval(timerInterval);
                                     timerInterval = null;
-                                    btn.textContent = "ابدأ الجلسة";
+                                    btn.textContent = "🚀 ابدأ الجلسة";
                                     playSound("alarm");
                                     if (timerDuration >= 25 * 60) {
                                         state.bonusXpToday += 25;
                                         saveState();
                                         renderAll();
-                                        sendSystemNotification("انتهت جلسة التركيز", "تمت إضافة +25 XP لرصيدك اليوم.");
+                                        sendSystemNotification("⚡ انتهت جلسة التركيز", "تمت إضافة +25 XP لرصيدك اليوم.");
                                     } else {
-                                        showAppToast("انتهت الاستراحة.. ارجع كمل تركيزك.");
+                                        showAppToast("☕ انتهت الاستراحة.. ارجع كمل تركيزك.");
                                     }
                                     timerSeconds = timerDuration;
                                     updateTimerUI();
@@ -1905,6 +2041,13 @@
                     }
 
                     function initEvents() {
+                        document.getElementById("nextQuoteBtn").addEventListener("click", () => {
+                            state.quoteIndex = (state.quoteIndex + 1) % REALITY_QUOTES.length;
+                            playSound("tick");
+                            saveState();
+                            renderHeaderAndKPIs();
+                        });
+
                         document.querySelectorAll("#filterTabsEl .pill").forEach(btn => {
                             btn.addEventListener("click", () => {
                                 document.querySelectorAll("#filterTabsEl .pill").forEach(p => p.classList.remove("active"));
@@ -1941,7 +2084,7 @@
                                 state.notifConfig.morningTime = e.target.value;
                                 state.notifConfig.morningSent = false;
                                 saveState();
-                                showAppToast(`تم ضبط إشعار الصباح على ${e.target.value}`);
+                                showAppToast(`🌅 تم ضبط إشعار الصباح على ${e.target.value}`);
                             }
                         });
 
@@ -1950,13 +2093,13 @@
                                 state.notifConfig.nightTime = e.target.value;
                                 state.notifConfig.nightSent = false;
                                 saveState();
-                                showAppToast(`تم ضبط إشعار الليل على ${e.target.value}`);
+                                showAppToast(`🌙 تم ضبط إشعار الليل على ${e.target.value}`);
                             }
                         });
 
                         document.getElementById("testMorningBtn").addEventListener("click", () => {
                             sendSystemNotification(
-                                "إشعار الصباح (تجربة)",
+                                "🌅 إشعار الصباح (تجربة)",
                                 "هذا نموذج لإشعار الصباح.. النظام مضبوط على حد أقصى 3 إشعارات يوميًا.",
                                 { forceTest: true }
                             );
@@ -1965,7 +2108,7 @@
                         document.getElementById("testNightBtn").addEventListener("click", () => {
                             const stats = calculateTodayStats();
                             sendSystemNotification(
-                                "إشعار الليل (تجربة)",
+                                "🌙 إشعار الليل (تجربة)",
                                 `نسبة إنجازك الآن ${stats.percent}% والمتبقي ${stats.lostXp} XP.`,
                                 { forceTest: true }
                             );
@@ -1978,7 +2121,7 @@
                                 timerInterval = null;
                             }
                             timerSeconds = timerDuration;
-                            document.getElementById("startPauseBtn").textContent = "ابدأ الجلسة";
+                            document.getElementById("startPauseBtn").textContent = "🚀 ابدأ الجلسة";
                             updateTimerUI();
                         });
 
@@ -1989,7 +2132,7 @@
                                 if (timerInterval) {
                                     clearInterval(timerInterval);
                                     timerInterval = null;
-                                    document.getElementById("startPauseBtn").textContent = "ابدأ الجلسة";
+                                    document.getElementById("startPauseBtn").textContent = "🚀 ابدأ الجلسة";
                                 }
                                 timerDuration = Number(btn.dataset.mins) * 60;
                                 timerSeconds = timerDuration;
@@ -2008,7 +2151,7 @@
                             pad.value = "";
                             state.scratchpad = "";
                             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                            showAppToast("تم مسح مفكرة الأفكار.");
+                            showAppToast("🗑️ تم مسح مفكرة الأفكار.");
                         });
 
                         document.getElementById("shuffleDoseBtn").addEventListener("click", () => {
@@ -2023,7 +2166,7 @@
                             document.body.classList.toggle("lock-in-mode");
                             const isLocked = document.body.classList.contains("lock-in-mode");
                             lockInBtn.classList.toggle("active", isLocked);
-                            lockInBtn.textContent = isLocked ? "إنهاء وضع التركيز" : "وضع التركيز";
+                            lockInBtn.textContent = isLocked ? "🔓 إنهاء وضع التركيز" : "🎯 وضع التركيز";
                         });
 
                         document.getElementById("notifBtn").addEventListener("click", async () => {
@@ -2036,7 +2179,7 @@
                                 state.notificationsEnabled = true;
                                 playSound("tick");
                                 sendSystemNotification(
-                                    "تم تفعيل الإشعارات بنجاح",
+                                    "🔔 تم تفعيل الإشعارات بنجاح",
                                     `إشعار الصباح (${state.notifConfig.morningTime}) وإشعار الليل (${state.notifConfig.nightTime}) بحد أقصى 3 يوميًا.`,
                                     { forceTest: true }
                                 );
@@ -2088,7 +2231,7 @@
                                         state = normalizeState(imported);
                                         saveState();
                                         renderAll();
-                                        showAppToast("تمت استعادة النسخة الاحتياطية بنجاح.");
+                                        showAppToast("✅ تمت استعادة النسخة الاحتياطية بنجاح.");
                                     } else {
                                         showAppToast("ملف النسخة الاحتياطية يفتقد لقائمة المهام.");
                                     }
@@ -2109,7 +2252,7 @@
                             state.tasks = [...freshDefaults, ...customTasks];
                             saveState();
                             renderAll();
-                            showAppToast("تمت استعادة المهام الافتراضية مع الحفاظ على مهامك المخصصة.");
+                            showAppToast("♻️ تمت استعادة المهام الافتراضية مع الحفاظ على مهامك المخصصة.");
                         });
 
                         document.addEventListener("keydown", (e) => {
@@ -2122,7 +2265,7 @@
                                 if (document.body.classList.contains("lock-in-mode")) {
                                     document.body.classList.remove("lock-in-mode");
                                     lockInBtn.classList.remove("active");
-                                    lockInBtn.textContent = "وضع التركيز";
+                                    lockInBtn.textContent = "🎯 وضع التركيز";
                                 }
                             }
                         });
