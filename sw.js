@@ -1,36 +1,15 @@
-const CACHE_NAME = "ahmed-command-center-2027-v5";
-const ASSETS = [
-    "./",
-    "./index.html",
-    "./manifest.json",
-    "./icon-192.png",
-    "./icon-512.png"
-];
-
-self.addEventListener("install", (event) => {
+// يلغي أي كاش قديم ويجبر المتصفح يسحب النسخة الجديدة فوراً
+self.addEventListener('install', () => {
     self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
     event.waitUntil(
-        caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => { })
+        caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+            .then(() => self.clients.claim())
     );
 });
 
-self.addEventListener("activate", (event) => {
-    event.waitUntil(
-        caches.keys().then((keys) =>
-            Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-        ).then(() => self.clients.claim())
-    );
-});
-
-self.addEventListener("fetch", (event) => {
-    if (event.request.method !== "GET") return;
-    event.respondWith(
-        fetch(event.request)
-            .then((res) => {
-                const clone = res.clone();
-                caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-                return res;
-            })
-            .catch(() => caches.match(event.request))
-    );
+self.addEventListener('fetch', () => {
+    // مفيش كاش مؤقتاً عشان دايماً يفتح أحدث نسخة من index.html
 });
