@@ -2,212 +2,439 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0f766e" />
     <title>نظام الإنجاز اليومي | Command Center</title>
     <style>
         :root {
-            --bg: #f3faf5;
-            --card: #ffffff;
-            --text: #142c1d;
-            --muted: #5a7765;
-            --green: #16a34a;
-            --green-dark: #15803d;
-            --green-soft: #dcfce7;
-            --border: #d7ebd9;
-            --amber-bg: #fefce8;
-            --amber-border: #fde047;
-            --amber-text: #854d0e;
-            --shadow: 0 8px 24px rgba(22, 163, 74, 0.08);
+            --bg: #f4f7fb;
+            --surface: rgba(255, 255, 255, 0.92);
+            --surface-solid: #ffffff;
+            --text: #0f172a;
+            --text-secondary: #475569;
+            --border: rgba(148, 163, 184, 0.28);
+            /* Tech + Nature Palette */
+            --emerald: #10b981;
+            --emerald-dark: #059669;
+            --emerald-soft: #ecfdf5;
+            --teal: #0d9488;
+            --teal-soft: #f0fdfa;
+            --indigo: #4f46e5;
+            --indigo-soft: #eef2ff;
+            --sky: #0284c7;
+            --sky-soft: #f0f9ff;
+            --amber: #d97706;
+            --amber-soft: #fffbeb;
+            --amber-border: #fde68a;
+            --rose: #e11d48;
+            --rose-soft: #fff1f2;
+            --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.07);
+            --shadow-glow: 0 8px 24px rgba(13, 148, 136, 0.22);
+            --radius-lg: 22px;
+            --radius-md: 15px;
+            --radius-sm: 11px;
         }
 
         * {
             box-sizing: border-box;
             font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
             margin: 0;
-            padding: 14px 12px 32px;
-            background: var(--bg);
+            padding: 14px 12px 52px;
+            background-color: var(--bg);
+            background-image: radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.14) 0px, transparent 50%), radial-gradient(at 100% 0%, rgba(79, 70, 229, 0.12) 0px, transparent 48%), radial-gradient(at 100% 60%, rgba(14, 165, 233, 0.10) 0px, transparent 45%), radial-gradient(at 0% 100%, rgba(245, 158, 11, 0.09) 0px, transparent 50%);
+            background-attachment: fixed;
             color: var(--text);
             line-height: 1.5;
-            max-width: 660px;
+            max-width: 720px;
             margin-inline: auto;
         }
 
+            body.lock-in .hide-in-lock {
+                display: none !important;
+            }
+
+        /* Glass Cards */
         .card {
-            background: var(--card);
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 15px;
-            margin-bottom: 12px;
-            box-shadow: var(--shadow);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
         }
 
         .row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
             flex-wrap: wrap;
         }
 
         .sub {
             font-size: 0.82rem;
-            color: var(--muted);
+            color: var(--text-secondary);
         }
 
+        /* Badges */
         .badge {
-            background: var(--green-soft);
-            color: var(--green-dark);
-            padding: 4px 11px;
-            border-radius: 999px;
-            font-size: 0.78rem;
-            font-weight: 700;
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            gap: 5px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.77rem;
+            font-weight: 700;
+            background: var(--teal-soft);
+            color: var(--teal);
+            border: 1px solid rgba(13, 148, 136, 0.25);
         }
 
+        .badge-indigo {
+            background: var(--indigo-soft);
+            color: var(--indigo);
+            border-color: rgba(79, 70, 229, 0.22);
+        }
+
+        .badge-amber {
+            background: var(--amber-soft);
+            color: var(--amber);
+            border-color: var(--amber-border);
+        }
+
+        /* Buttons */
         .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
             border: 1px solid var(--border);
             background: #fff;
             color: var(--text);
-            padding: 7px 13px;
-            border-radius: 10px;
-            font-size: 0.84rem;
-            font-weight: 600;
+            padding: 8px 13px;
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+            font-weight: 700;
             cursor: pointer;
-            transition: 0.15s ease;
+            transition: all 0.16s ease;
+            text-decoration: none;
         }
 
             .btn:hover {
-                background: var(--green-soft);
-                border-color: var(--green);
+                background: #f8fafc;
+                border-color: #94a3b8;
+                transform: translateY(-1px);
             }
 
             .btn:active {
                 transform: scale(0.97);
             }
 
-        .btn-green {
-            background: var(--green);
+        .btn-primary {
+            background: linear-gradient(135deg, var(--emerald), var(--teal), var(--indigo));
+            background-size: 180% 180%;
             color: #fff;
-            border-color: var(--green);
+            border: none;
+            box-shadow: var(--shadow-glow);
         }
 
-            .btn-green:hover {
-                background: var(--green-dark);
+            .btn-primary:hover {
+                background-position: right center;
+                color: #fff;
+                border: none;
             }
 
-        .btn-sm {
-            padding: 5px 10px;
-            font-size: 0.78rem;
+        .btn-amber {
+            background: var(--amber-soft);
+            border-color: var(--amber-border);
+            color: #92400e;
+        }
+
+        .btn-pill {
+            padding: 5px 12px;
+            font-size: 0.76rem;
             border-radius: 999px;
         }
 
-            .btn-sm.active {
-                background: var(--green);
+            .btn-pill.active {
+                background: linear-gradient(135deg, var(--teal), var(--indigo));
                 color: #fff;
-                border-color: var(--green);
+                border-color: transparent;
             }
 
-        /* Quote Card */
-        .quote-box {
-            background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%);
-            border: 1px solid #bbf7d0;
-            border-right: 5px solid var(--green);
+        /* Header Hero */
+        .header-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.96) 0%, rgba(240,253,250,0.95) 55%, rgba(238,242,255,0.95) 100%);
+            border: 1px solid rgba(13, 148, 136, 0.18);
         }
 
-        .quote-tag {
-            font-size: 0.72rem;
+        .header-deco {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 120px;
+            height: 120px;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #10b981 0%, #0d9488 45%, #4f46e5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+            flex-shrink: 0;
+        }
+
+        .brand h1 {
+            font-size: 1.22rem;
+            margin: 0;
+            font-weight: 900;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #0f172a, #0d9488, #4f46e5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand .tag {
+            direction: ltr;
+            text-align: right;
+            font-size: 0.74rem;
             font-weight: 700;
-            color: var(--green-dark);
-            margin-bottom: 6px;
-            display: block;
+            color: var(--teal);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-top: 13px;
+            padding-top: 12px;
+            border-top: 1px dashed rgba(148, 163, 184, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Quote Hero */
+        .quote-hero {
+            background: linear-gradient(135deg, #0f172a 0%, #134e4a 58%, #312e81 100%);
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22);
+        }
+
+            .quote-hero::after {
+                content: "";
+                position: absolute;
+                top: -40px;
+                left: -40px;
+                width: 160px;
+                height: 160px;
+                border-radius: 50%;
+                background: radial-gradient(circle, rgba(16, 185, 129, 0.35), transparent 70%);
+                pointer-events: none;
+            }
+
+        .quote-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #6ee7b7;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(110, 231, 183, 0.28);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
         }
 
         #quoteText {
-            font-size: 1.04rem;
+            font-size: 1.08rem;
             font-weight: 800;
-            margin: 0 0 12px;
-            color: #0f2918;
-            line-height: 1.6;
-            transition: opacity 0.15s ease;
+            color: #f8fafc;
+            margin: 0 0 14px;
+            line-height: 1.65;
+            position: relative;
+            z-index: 1;
+            transition: opacity 0.18s ease, transform 0.18s ease;
         }
 
         .countdown-pill {
-            background: #f0fdf4;
-            border: 1px solid var(--border);
-            color: var(--green-dark);
-            padding: 4px 10px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #e2e8f0;
+            padding: 5px 11px;
             border-radius: 999px;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            backdrop-filter: blur(6px);
         }
 
-        /* Never Miss Twice */
-        .never-miss {
-            background: var(--amber-bg);
+        /* Never Miss Banner */
+        .nmt-banner {
+            background: linear-gradient(90deg, #fffbeb, #fef3c7);
             border: 1px solid var(--amber-border);
-            color: var(--amber-text);
+            color: #92400e;
             font-size: 0.85rem;
             font-weight: 700;
-            padding: 10px 13px;
-            border-radius: 14px;
-            margin-bottom: 12px;
+            padding: 11px 14px;
+            border-radius: var(--radius-md);
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-sm);
         }
 
-        /* KPIs */
+        /* Multi-Color KPI Grid */
         .kpis {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 9px;
-            margin-bottom: 12px;
+            gap: 10px;
+            margin-bottom: 14px;
         }
 
         .kpi {
-            background: #fff;
+            background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 15px;
-            padding: 12px 10px;
-            text-align: center;
-            box-shadow: var(--shadow);
+            border-radius: var(--radius-md);
+            padding: 13px 12px;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-            .kpi .val {
-                font-size: 1.3rem;
-                font-weight: 800;
-                color: var(--green-dark);
+        .kpi-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+
+        .kpi.k-emerald {
+            border-bottom: 3px solid var(--emerald);
+        }
+
+            .kpi.k-emerald .kpi-icon {
+                background: var(--emerald-soft);
+                color: var(--emerald-dark);
             }
 
-            .kpi .lbl {
-                font-size: 0.78rem;
-                color: var(--muted);
-                margin-top: 2px;
+            .kpi.k-emerald .kpi-val {
+                color: var(--emerald-dark);
             }
 
-        /* Tasks */
+        .kpi.k-indigo {
+            border-bottom: 3px solid var(--indigo);
+        }
+
+            .kpi.k-indigo .kpi-icon {
+                background: var(--indigo-soft);
+                color: var(--indigo);
+            }
+
+            .kpi.k-indigo .kpi-val {
+                color: var(--indigo);
+            }
+
+        .kpi.k-amber {
+            border-bottom: 3px solid var(--amber);
+        }
+
+            .kpi.k-amber .kpi-icon {
+                background: var(--amber-soft);
+                color: var(--amber);
+            }
+
+            .kpi.k-amber .kpi-val {
+                color: var(--amber);
+            }
+
+        .kpi.k-sky {
+            border-bottom: 3px solid var(--sky);
+        }
+
+            .kpi.k-sky .kpi-icon {
+                background: var(--sky-soft);
+                color: var(--sky);
+            }
+
+            .kpi.k-sky .kpi-val {
+                color: var(--sky);
+            }
+
+        .kpi-val {
+            font-size: 1.25rem;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+
+        .kpi-lbl {
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            font-weight: 700;
+        }
+
+        /* Section Title */
+        .sec-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin: 0;
+        }
+
+        /* Progress Bar */
         .progress-wrap {
-            background: #e6f4ea;
-            height: 10px;
+            background: #e2e8f0;
+            height: 11px;
             border-radius: 999px;
             overflow: hidden;
-            margin: 10px 0 12px;
+            margin: 12px 0;
         }
 
         .progress-bar {
             height: 100%;
-            background: linear-gradient(90deg, #22c55e, #15803d);
             width: 0%;
-            transition: width 0.25s ease;
+            background: linear-gradient(90deg, #10b981, #0ea5e9, #4f46e5);
+            border-radius: 999px;
+            transition: width 0.3s ease;
         }
 
+        /* Tasks */
         .filters {
             display: flex;
             gap: 6px;
             flex-wrap: wrap;
-            margin-bottom: 10px;
+            margin-bottom: 11px;
         }
 
         .task {
@@ -215,81 +442,100 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            padding: 11px 12px;
+            padding: 12px 13px;
             border: 1px solid var(--border);
-            border-radius: 13px;
+            border-radius: var(--radius-md);
             margin-bottom: 8px;
-            cursor: pointer;
-            transition: 0.15s ease;
             background: #fff;
+            cursor: pointer;
+            transition: all 0.16s ease;
         }
 
             .task:hover {
-                border-color: #86efac;
-                background: #f9fefb;
+                border-color: #94a3b8;
+                transform: translateX(-2px);
             }
 
             .task.done {
-                background: #f0fdf4;
-                border-color: var(--green);
+                background: var(--emerald-soft);
+                border-color: rgba(16, 185, 129, 0.45);
             }
 
                 .task.done .t-title {
                     text-decoration: line-through;
-                    color: var(--muted);
+                    color: var(--text-secondary);
                 }
 
         .t-left {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 11px;
         }
 
         .check {
-            width: 22px;
-            height: 22px;
-            min-width: 22px;
+            width: 23px;
+            height: 23px;
+            min-width: 23px;
             border-radius: 7px;
-            border: 2px solid var(--green);
+            border: 2px solid var(--teal);
+            background: #fff;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             font-size: 0.85rem;
-            font-weight: 800;
+            font-weight: 900;
             color: #fff;
-            background: #fff;
+            transition: 0.15s;
         }
 
         .task.done .check {
-            background: var(--green);
+            background: linear-gradient(135deg, var(--emerald), var(--teal));
+            border-color: transparent;
         }
 
         .t-title {
             font-size: 0.92rem;
-            font-weight: 600;
-            margin-bottom: 2px;
+            font-weight: 700;
+            margin-bottom: 3px;
         }
 
         .t-cat {
-            font-size: 0.7rem;
-            background: var(--green-soft);
-            color: var(--green-dark);
+            font-size: 0.69rem;
+            font-weight: 700;
             padding: 2px 8px;
             border-radius: 999px;
-            font-weight: 600;
+        }
+
+        .cat-worship {
+            background: var(--emerald-soft);
+            color: var(--emerald-dark);
+        }
+
+        .cat-study {
+            background: var(--indigo-soft);
+            color: var(--indigo);
+        }
+
+        .cat-disc {
+            background: var(--sky-soft);
+            color: var(--sky);
         }
 
         .t-xp {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 800;
-            color: var(--green-dark);
+            color: var(--amber);
+            background: var(--amber-soft);
+            padding: 4px 9px;
+            border-radius: 8px;
+            border: 1px solid var(--amber-border);
             white-space: nowrap;
         }
 
-        /* Moods */
+        /* Mood Bar */
         .mood-bar {
             margin-top: 12px;
-            padding-top: 10px;
+            padding-top: 12px;
             border-top: 1px dashed var(--border);
             display: flex;
             justify-content: space-between;
@@ -300,86 +546,204 @@
 
         .moods {
             display: flex;
-            gap: 6px;
+            gap: 7px;
         }
 
             .moods button {
                 font-size: 1.3rem;
-                padding: 5px 12px;
-                border-radius: 10px;
+                padding: 6px 13px;
+                border-radius: 11px;
             }
 
                 .moods button.active {
-                    background: var(--green-soft);
-                    border-color: var(--green);
+                    background: var(--indigo-soft);
+                    border-color: var(--indigo);
                     transform: scale(1.08);
                 }
 
         /* Timer */
-        .timer {
-            font-size: 2.5rem;
-            font-weight: 800;
+        .timer-display {
+            font-size: 2.85rem;
+            font-weight: 900;
             text-align: center;
-            color: var(--green-dark);
-            margin: 8px 0;
+            margin: 10px 0;
             font-variant-numeric: tabular-nums;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #0d9488, #0284c7, #4f46e5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Doses */
+        .dose-card {
+            border: 1px solid var(--border);
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border-right: 4px solid var(--indigo);
+            border-radius: var(--radius-md);
+            padding: 13px;
+            margin-top: 10px;
+        }
+
+            .dose-card:nth-child(even) {
+                border-right-color: var(--sky);
+            }
+
+        .dose-cat {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: var(--indigo-soft);
+            color: var(--indigo);
+        }
+
+        .dose-card:nth-child(even) .dose-cat {
+            background: var(--sky-soft);
+            color: var(--sky);
+        }
+
+        .dose-card h3 {
+            margin: 8px 0 4px;
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        .dose-card p {
+            margin: 0 0 11px;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        /* Time Input */
+        input[type="time"] {
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 6px 10px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--text);
+            background: #f8fafc;
         }
 
         /* Brain Dump */
         textarea {
             width: 100%;
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 10px;
+            border-radius: var(--radius-md);
+            padding: 11px;
             font-size: 0.88rem;
             resize: vertical;
-            min-height: 76px;
+            min-height: 78px;
+            background: #f8fafc;
+            color: var(--text);
             outline: none;
-            background: #fafdfb;
+            transition: 0.15s;
         }
 
             textarea:focus {
-                border-color: var(--green);
+                border-color: var(--indigo);
                 background: #fff;
+                box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
             }
 
-        /* Calendar */
+        /* 7-Day Bar Chart */
+        .chart-box {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 8px;
+            height: 115px;
+            margin: 12px 0 14px;
+            padding: 14px 8px 6px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+        }
+
+        .bar-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            height: 100%;
+            justify-content: flex-end;
+        }
+
+        .bar-pct {
+            font-size: 0.65rem;
+            font-weight: 800;
+            color: var(--indigo);
+        }
+
+        .bar-track {
+            width: 100%;
+            max-width: 28px;
+            flex: 1;
+            display: flex;
+            align-items: flex-end;
+            background: #e2e8f0;
+            border-radius: 7px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            width: 100%;
+            background: linear-gradient(180deg, #4f46e5, #0ea5e9, #10b981);
+            border-radius: 7px 7px 0 0;
+            transition: height 0.3s ease;
+        }
+
+        .bar-lbl {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        /* Calendar Grid */
         .cal-grid {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
             gap: 6px;
-            margin-top: 10px;
         }
 
         .day {
             border: 1px solid var(--border);
             border-radius: 9px;
-            padding: 7px 0;
+            padding: 8px 0;
             text-align: center;
             font-size: 0.82rem;
             font-weight: 700;
             background: #fff;
+            color: var(--text);
         }
 
             .day.full {
-                background: var(--green);
+                background: linear-gradient(135deg, var(--emerald), var(--teal));
                 color: #fff;
-                border-color: var(--green);
+                border-color: transparent;
             }
 
             .day.good {
-                background: #bbf7d0;
-                color: var(--green-dark);
-                border-color: #86efac;
+                background: var(--sky-soft);
+                color: var(--sky);
+                border-color: rgba(2, 132, 199, 0.35);
+            }
+
+            .day.exc {
+                background: var(--amber-soft);
+                color: #92400e;
+                border-color: var(--amber-border);
             }
 
         .legend {
             display: flex;
             gap: 12px;
             flex-wrap: wrap;
-            margin-top: 10px;
+            margin-top: 12px;
             font-size: 0.74rem;
-            color: var(--muted);
+            color: var(--text-secondary);
+            font-weight: 600;
         }
 
         .dot {
@@ -394,69 +758,91 @@
         footer {
             text-align: center;
             font-size: 0.78rem;
-            color: var(--muted);
-            margin-top: 8px;
+            color: var(--text-secondary);
+            margin-top: 12px;
+            font-weight: 700;
         }
     </style>
 </head>
 <body>
 
-    <!-- الهيدر واللوجو الاحترافي -->
-    <div class="card">
+    <!-- الهيدر واللوجو الهندسي -->
+    <div class="card header-card">
+        <svg class="header-deco" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+            <circle cx="60" cy="60" r="46" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="6 6" />
+            <circle cx="60" cy="60" r="30" stroke="#4f46e5" stroke-width="1.5" stroke-dasharray="4 4" />
+        </svg>
         <header class="row">
-            <div style="display:flex;align-items:center;gap:11px;">
-                <div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#16a34a,#15803d);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(22,163,74,0.28);flex-shrink:0;">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <div class="brand">
+                <div class="logo-box" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 2L2 7l10 5 10-5-10-5z" />
                         <path d="M2 17l10 5 10-5" />
                         <path d="M2 12l10 5 10-5" />
                     </svg>
                 </div>
                 <div>
-                    <h1 style="font-size:1.18rem;margin:0;color:#142c1d;font-weight:800;">نظام الإنجاز اليومي</h1>
-                    <div class="sub" style="direction:ltr;text-align:right;font-weight:600;color:#16a34a;">Command Center • 2027</div>
+                    <h1>نظام الإنجاز اليومي</h1>
+                    <div class="tag">Command Center • 2027</div>
                 </div>
             </div>
-            <span class="badge" id="levelBadge">Level 1 • مبتدئ منضبط</span>
+            <span class="badge badge-indigo" id="levelBadge">Level 1 • مبتدئ منضبط</span>
         </header>
+        <div class="header-actions">
+            <button type="button" class="btn btn-pill" id="lockInBtn">🎯 وضع التركيز</button>
+            <button type="button" class="btn btn-pill" id="enableNotifBtn">🔔 تفعيل الإشعارات</button>
+            <button type="button" class="btn btn-pill btn-amber" id="excDayBtn">🚗 مشوار / استثناء</button>
+        </div>
     </div>
 
-    <!-- مربع الحكم القوية -->
-    <div class="card quote-box">
-        <span class="quote-tag">🔥 رسالة لك دلوقتي:</span>
+    <!-- مربع الحكم القوية (Dark Tech Accent) -->
+    <div class="card quote-hero">
+        <span class="quote-label">⚡ رسالة الواقع الآن</span>
         <p id="quoteText"></p>
-        <div class="row">
-            <button type="button" class="btn btn-green" id="nextQuoteBtn">⚡ جملة تانية</button>
+        <div class="row" style="position:relative;z-index:1;">
+            <button type="button" class="btn btn-primary" id="nextQuoteBtn">🔄 جملة تانية</button>
             <span class="countdown-pill" id="quranCountdown">ورد القرآن (1 ظهراً): --:--:--</span>
         </div>
     </div>
 
     <!-- Never Miss Twice -->
-    <div class="never-miss" id="neverMissBanner" style="display:none;">
+    <div class="nmt-banner" id="neverMissBanner" style="display:none;">
         🛡️ الوقوع يوم عادي، لكن ما تكسرش السلسلة يومين ورا بعض — ابدأ النهاردة.
     </div>
 
-    <!-- مؤشرات الأداء -->
-    <div class="kpis">
-        <div class="kpi"><div class="val" id="todayXpVal">0 XP</div><div class="lbl">نقاط اليوم</div></div>
-        <div class="kpi"><div class="val" id="monthXpVal">0 XP</div><div class="lbl">نقاط الشهر</div></div>
-        <div class="kpi"><div class="val" id="streakVal">0 يوم</div><div class="lbl">سلسلة الالتزام</div></div>
-        <div class="kpi"><div class="val" id="crownVal">0</div><div class="lbl">أيام القمة (100%)</div></div>
+    <!-- مؤشرات الأداء الملونة (KPIs) -->
+    <div class="kpis hide-in-lock">
+        <div class="kpi k-emerald">
+            <div class="kpi-icon">⚡</div>
+            <div><div class="kpi-val" id="todayXpVal">0 XP</div><div class="kpi-lbl">نقاط اليوم</div></div>
+        </div>
+        <div class="kpi k-indigo">
+            <div class="kpi-icon">🏆</div>
+            <div><div class="kpi-val" id="monthXpVal">0 XP</div><div class="kpi-lbl">نقاط الشهر</div></div>
+        </div>
+        <div class="kpi k-amber">
+            <div class="kpi-icon">🔥</div>
+            <div><div class="kpi-val" id="streakVal">0 يوم</div><div class="kpi-lbl">سلسلة الالتزام</div></div>
+        </div>
+        <div class="kpi k-sky">
+            <div class="kpi-icon">👑</div>
+            <div><div class="kpi-val" id="crownVal">0</div><div class="kpi-lbl">أيام القمة (100%)</div></div>
+        </div>
     </div>
 
     <!-- المهام الـ 11 -->
     <div class="card">
         <div class="row">
-            <strong>📋 مهام اليوم والالتزامات</strong>
+            <h2 class="sec-title">📋 مهام اليوم والالتزامات</h2>
             <span class="badge" id="taskCounter">0% (0 من 11)</span>
         </div>
         <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
 
         <div class="filters" id="filterBar">
-            <button type="button" class="btn btn-sm active" data-cat="الكل">الكل (11)</button>
-            <button type="button" class="btn btn-sm" data-cat="العبادات">العبادات</button>
-            <button type="button" class="btn btn-sm" data-cat="المذاكرة والتطوير">المذاكرة والتطوير</button>
-            <button type="button" class="btn btn-sm" data-cat="الانضباط">الانضباط</button>
+            <button type="button" class="btn btn-pill active" data-cat="الكل">الكل (11)</button>
+            <button type="button" class="btn btn-pill" data-cat="العبادات">العبادات</button>
+            <button type="button" class="btn btn-pill" data-cat="المذاكرة والتطوير">المذاكرة والتطوير</button>
+            <button type="button" class="btn btn-pill" data-cat="الانضباط">الانضباط</button>
         </div>
 
         <div id="tasksList"></div>
@@ -474,54 +860,80 @@
     <!-- مؤقت التركيز + قاعدة الـ 5 دقائق -->
     <div class="card">
         <div class="row">
-            <strong>⏱️ مؤقت التركيز (Deep Work)</strong>
-            <button type="button" class="btn btn-green" id="fiveMinBtn">⚡ قاعدة الـ 5 دقائق</button>
+            <h2 class="sec-title">⏱️ مؤقت التركيز (Deep Work)</h2>
+            <button type="button" class="btn btn-primary btn-pill" id="fiveMinBtn">⚡ قاعدة الـ 5 دقائق</button>
         </div>
-        <div class="timer" id="timerDisplay">25:00</div>
+        <div class="timer-display" id="timerDisplay">25:00</div>
         <div class="row" style="justify-content:center;">
-            <button type="button" class="btn" onclick="setTimer(25)">25 د</button>
-            <button type="button" class="btn" onclick="setTimer(50)">50 د</button>
-            <button type="button" class="btn" onclick="setTimer(10)">10 د راحة</button>
-            <button type="button" class="btn btn-green" id="startStopBtn">ابدأ الجلسة</button>
+            <button type="button" class="btn btn-pill" onclick="setTimer(25)">25 د</button>
+            <button type="button" class="btn btn-pill" onclick="setTimer(50)">50 د</button>
+            <button type="button" class="btn btn-pill" onclick="setTimer(10)">10 د راحة</button>
+            <button type="button" class="btn btn-primary" id="startStopBtn">ابدأ الجلسة</button>
             <button type="button" class="btn" id="resetTimerBtn">إعادة ضبط</button>
         </div>
     </div>
 
-    <!-- تفريغ الأفكار -->
+    <!-- جرعة التطوير اليومية بالفيديوهات واللينكات -->
+    <div class="card hide-in-lock">
+        <div class="row">
+            <h2 class="sec-title">🚀 جرعة التطوير اليومية</h2>
+            <div style="display:flex;gap:6px;align-items:center;">
+                <span class="badge badge-indigo" id="doseBadge">Day 1/14</span>
+                <button type="button" class="btn btn-pill" id="swapDoseBtn">🔀 تبديل</button>
+            </div>
+        </div>
+        <div id="doseContainer"></div>
+    </div>
+
+    <!-- جدولة الإشعارات الذكية -->
+    <div class="card hide-in-lock">
+        <div class="row" style="margin-bottom:10px;">
+            <h2 class="sec-title">🔔 جدولة الإشعارات الذكية</h2>
+            <span class="badge badge-amber">حد أقصى 3 يومياً</span>
+        </div>
+        <div class="row" style="margin-bottom:8px;">
+            <span class="sub">🌅 إشعار الصباح:</span>
+            <input type="time" id="morningTime" value="08:00" />
+        </div>
+        <div class="row" style="margin-bottom:12px;">
+            <span class="sub">🌙 إشعار الليل:</span>
+            <input type="time" id="nightTime" value="20:30" />
+        </div>
+        <div class="row">
+            <button type="button" class="btn btn-pill" id="testMorningBtn">🌅 تجربة الصباح</button>
+            <button type="button" class="btn btn-pill" id="testNightBtn">🌙 تجربة الليل</button>
+        </div>
+    </div>
+
+    <!-- تفريغ الأفكار المشتتة -->
     <div class="card">
-        <div class="row" style="margin-bottom:6px;">
-            <strong>📝 تفريغ الأفكار المشتتة (يحفظ تلقائياً)</strong>
-            <button type="button" class="btn" id="clearDumpBtn">مسح</button>
+        <div class="row" style="margin-bottom:8px;">
+            <h2 class="sec-title">📝 تفريغ الأفكار المشتتة (يحفظ تلقائياً)</h2>
+            <button type="button" class="btn btn-pill" id="clearDumpBtn">مسح</button>
         </div>
         <textarea id="brainDump" placeholder="اكتب أي فكرة تيجي في بالك وقت المذاكرة عشان متفتحش الموبايل..."></textarea>
     </div>
 
-    <!-- جرعة التطوير اليومية -->
-    <div class="card">
+    <!-- سجل التقدم الشهري + رسم بياني ملون لآخر 7 أيام -->
+    <div class="card hide-in-lock">
         <div class="row">
-            <strong>🌱 جرعة التطوير اليومية</strong>
-            <span class="badge" id="doseBadge">Day 1/14</span>
+            <h2 class="sec-title">📅 سجل التقدم الشهري (يناير 2027)</h2>
+            <span class="badge">الهدف: 100%</span>
         </div>
-        <p class="sub" style="margin:8px 0 0;">تمرين 10 دقائق على الكتابة السريعة ورموز البرمجة (<span dir="ltr">{} [] ;</span>) لرفع سرعتك لـ +60 كلمة/دقيقة.</p>
-    </div>
-
-    <!-- سجل التقدم الشهري (يناير 2027) -->
-    <div class="card">
-        <div class="row">
-            <strong>📅 سجل التقدم الشهري (يناير 2027)</strong>
-            <span class="sub">الهدف: 100%</span>
-        </div>
+        <div class="chart-box" id="chart7"></div>
         <div class="cal-grid" id="calGrid"></div>
         <div class="legend">
-            <span><span class="dot" style="background:#16a34a;"></span> متكامل 100%</span>
-            <span><span class="dot" style="background:#bbf7d0;border:1px solid #86efac;"></span> جيد (≥50%)</span>
-            <span><span class="dot" style="background:#fff;border:1px solid #d7ebd9;"></span> لم يكتمل</span>
+            <span><span class="dot" style="background:linear-gradient(135deg,#10b981,#0d9488);"></span> متكامل 100%</span>
+            <span><span class="dot" style="background:#0284c7;"></span> جيد (≥50%)</span>
+            <span><span class="dot" style="background:#f59e0b;"></span> يوم استثناء</span>
+            <span><span class="dot" style="background:#fff;border:1px solid #cbd5e1;"></span> لم يكتمل</span>
         </div>
     </div>
 
-    <footer>نظام الإنجاز اليومي • صلاتك أولاً، كودك وحلمك في قلبك</footer>
+    <footer>نظام الإنجاز اليومي • Command Center 2027</footer>
 
     <script>
+            // @ts-nocheck
             (function () {
               const QUOTES_2027 = [
                 "بطل تضحك على نفسك، أنت مش مضغوط.. أنت بتتلكع.",
@@ -573,40 +985,74 @@
                 "نظف يومك من التفاهات، هتلاقي وقت لكل حاجة مهمة.",
                 "النجاح عادة، والخيبات برضه عادة.. اختار عادتك.",
                 "المستقبل بيتكتب باللي بتعمله في الخفاء دلوقتي.",
-                "ابدأ فوراً.. الخمس دقائق الأولى بتكسر كل مقاومة."
+                "ابدأ فوراً.. الخمس دقائق الأولى بتكسر كل مقاومة.",
+                "الوقت مش بيستنى حد يتعافى من كسله.",
+                "كل ما تتهاون النهاردة، بتصعبها على نفسك بكرة.",
+                "مفيش حد هيكتبلك مستقبلك، إيدك على الكيبورد يلا.",
+                "الصفر بيفضل صفر مهما خططت في دماغك.",
+                "تحدي النهاردة بسيط: اقفل يومك على 100% ومن غير أعذار."
               ];
 
               const TASKS = [
-                { id: "t1", title: "صلاة الفجر", cat: "العبادات", xp: 20 },
-                { id: "t2", title: "صلاة الظهر", cat: "العبادات", xp: 15 },
-                { id: "t3", title: "صلاة العصر", cat: "العبادات", xp: 15 },
-                { id: "t4", title: "صلاة المغرب", cat: "العبادات", xp: 15 },
-                { id: "t5", title: "صلاة العشاء", cat: "العبادات", xp: 15 },
-                { id: "t6", title: "حفظ ورد القرآن بالتجويد (قبل 1 ظهراً)", cat: "العبادات", xp: 30 },
-                { id: "t7", title: "مذاكرة الكلية (ساعتين)", cat: "المذاكرة والتطوير", xp: 40 },
-                { id: "t8", title: 'مذاكرة البرمجة (<span dir="ltr">C# / .NET</span> 4 ساعات)', cat: "المذاكرة والتطوير", xp: 60 },
-                { id: "t9", title: "الانضباط وعدم فتح الهاتف وقت المذاكرة", cat: "الانضباط", xp: 25 },
-                { id: "t10", title: "تطوير لغة (ساعة في اليوم)", cat: "المذاكرة والتطوير", xp: 35 },
-                { id: "t11", title: "تمارين رياضية في البيت (10 دقائق)", cat: "الانضباط", xp: 20 }
+                { id: "t1", title: "صلاة الفجر", cat: "العبادات", catClass: "cat-worship", xp: 20 },
+                { id: "t2", title: "صلاة الظهر", cat: "العبادات", catClass: "cat-worship", xp: 15 },
+                { id: "t3", title: "صلاة العصر", cat: "العبادات", catClass: "cat-worship", xp: 15 },
+                { id: "t4", title: "صلاة المغرب", cat: "العبادات", catClass: "cat-worship", xp: 15 },
+                { id: "t5", title: "صلاة العشاء", cat: "العبادات", catClass: "cat-worship", xp: 15 },
+                { id: "t6", title: "حفظ ورد القرآن بالتجويد (قبل 1 ظهراً)", cat: "العبادات", catClass: "cat-worship", xp: 30 },
+                { id: "t7", title: "مذاكرة الكلية (ساعتين)", cat: "المذاكرة والتطوير", catClass: "cat-study", xp: 40 },
+                { id: "t8", title: 'مذاكرة البرمجة (<span dir="ltr">C# / .NET</span> 4 ساعات)', cat: "المذاكرة والتطوير", catClass: "cat-study", xp: 60 },
+                { id: "t9", title: "الانضباط وعدم فتح الهاتف وقت المذاكرة", cat: "الانضباط", catClass: "cat-disc", xp: 25 },
+                { id: "t10", title: "تطوير لغة (ساعة في اليوم)", cat: "المذاكرة والتطوير", catClass: "cat-study", xp: 35 },
+                { id: "t11", title: "تمارين رياضية في البيت (10 دقائق)", cat: "الانضباط", catClass: "cat-disc", xp: 20 }
               ];
 
-              const STORAGE_KEY = "ahmed_cc_2027_v6";
-              const LAST_QUOTE_KEY = "ahmed_last_quote_idx";
+              const DOSES = [
+                [
+                  { cat: "كتابة سريعة Touch Typing", title: "تمرين 10 دقائق على الرموز البرمجية", desc: "تدرب على كتابة الأقواس {} [] ; بدون النظر للكيبورد لرفع سرعتك لـ +60 كلمة/دقيقة.", url: "https://www.keybr.com/" },
+                  { cat: "إنتاجية وتنظيم وقت", title: "فيديو: قاعدة الـ 2 دقيقة لكسر التسويف", desc: "أي مهمة تاخد أقل من دقيقتين نفذها فوراً، وأي مهمة كبيرة ابدأ بأول 5 دقائق بس.", url: "https://www.youtube.com/results?search_query=2+minute+rule+productivity" }
+                ],
+                [
+                  { cat: "إنجليزي للمبرمجين", title: "تمرين Shadowing لمدة 10 دقائق", desc: "اسمع مقطع قصير وردده بصوت عالي عشان تقوي النطق والطلاقة.", url: "https://www.youtube.com/results?search_query=english+shadowing+practice+10+minutes" },
+                  { cat: "برمجة .NET", title: "Clean Code Tip في C#", desc: "إزاي تسمي المتغيرات والدوال بشكل احترافي زي فرق الشركات الكبيرة.", url: "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions" }
+                ],
+                [
+                  { cat: "تركيز عميق", title: "أصوات هادية للمذاكرة (Rain / Lo-Fi)", desc: "اعزل نفسك عن التشتت وادخل في حالة Flow بسرعة.", url: "https://www.youtube.com/results?search_query=rain+sounds+for+studying+deep+focus" },
+                  { cat: "Problem Solving", title: "مسألة واحدة يومياً على Codeforces", desc: "مسألة سهلة قبل مذاكرة المشاريع بتسخن دماغك للتفكير المنطقي.", url: "https://codeforces.com/problemset" }
+                ],
+                [
+                  { cat: "مراجعة OOP & SQL", title: "مقال سريع عن SOLID Principles", desc: "اقرأ مبدأ واحد بس النهاردة وطبقه في Harvest Hub.", url: "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles" },
+                  { cat: "عادة ذهنية", title: "فيديو: كيف تبني عادة الانضباط اليومي", desc: "السر في الاستمرارية مش في الحماس المؤقت.", url: "https://www.youtube.com/results?search_query=atomic+habits+summary+arabic" }
+                ]
+              ];
+
+              const STORAGE_KEY = "ahmed_enterprise_cc_2027";
+              const LAST_QUOTE_KEY = "ahmed_last_quote_idx_ent";
               const todayKey = new Date().toISOString().slice(0, 10);
               let activeFilter = "الكل";
 
               let data = {};
               try { data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (e) { data = {}; }
-              if (!data.days || typeof data.days !== "object") data.days = {};
-              if (!data.days[todayKey]) data.days[todayKey] = { done: [], mood: "" };
+              if (!data.days) data.days = {};
+              if (!data.days[todayKey]) data.days[todayKey] = { done: [], mood: "", exc: false, doseDone: [] };
+              if (typeof data.doseIndex !== "number") data.doseIndex = 0;
 
-              function save() {
-                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+              function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {} }
+
+              function playChime() {
+                try {
+                  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                  const osc = ctx.createOscillator();
+                  const gain = ctx.createGain();
+                  osc.type = "sine"; osc.frequency.setValueAtTime(660, ctx.currentTime);
+                  gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+                  osc.connect(gain); gain.connect(ctx.destination);
+                  osc.start(); osc.stop(ctx.currentTime + 0.45);
+                } catch (e) {}
               }
 
               const quoteEl = document.getElementById("quoteText");
-              const nextQuoteBtn = document.getElementById("nextQuoteBtn");
-
               function showNewQuote() {
                 let lastIdx = parseInt(localStorage.getItem(LAST_QUOTE_KEY), 10);
                 if (isNaN(lastIdx)) lastIdx = -1;
@@ -615,21 +1061,48 @@
                   idx = (idx + 1 + Math.floor(Math.random() * (QUOTES_2027.length - 1))) % QUOTES_2027.length;
                 }
                 localStorage.setItem(LAST_QUOTE_KEY, String(idx));
-                quoteEl.style.opacity = "0.25";
-                quoteEl.textContent = "«" + QUOTES_2027[idx] + "»";
-                requestAnimationFrame(() => { quoteEl.style.opacity = "1"; });
+                quoteEl.style.opacity = "0";
+                quoteEl.style.transform = "translateY(3px)";
+                setTimeout(() => {
+                  quoteEl.textContent = "«" + QUOTES_2027[idx] + "»";
+                  quoteEl.style.opacity = "1";
+                  quoteEl.style.transform = "translateY(0)";
+                }, 120);
               }
-
-              nextQuoteBtn.addEventListener("click", showNewQuote);
+              document.getElementById("nextQuoteBtn").onclick = showNewQuote;
+              quoteEl.textContent = "«" + QUOTES_2027[0] + "»";
               showNewQuote();
 
+              document.getElementById("lockInBtn").onclick = () => {
+                document.body.classList.toggle("lock-in");
+                document.getElementById("lockInBtn").classList.toggle("active");
+              };
+              document.getElementById("excDayBtn").onclick = () => {
+                data.days[todayKey].exc = !data.days[todayKey].exc;
+                save(); renderCalendar();
+                alert(data.days[todayKey].exc ? "✅ تم تسجيل اليوم كيوم استثناء لحماية السلسلة." : "تم إلغاء وضع الاستثناء لليوم.");
+              };
+
+              function fireNotif(title, body) {
+                playChime();
+                if ("Notification" in window && Notification.permission === "granted") new Notification(title, { body });
+                else alert(title + "\n" + body);
+              }
+              document.getElementById("enableNotifBtn").onclick = async () => {
+                if (!("Notification" in window)) return alert("المتصفح لا يدعم الإشعارات.");
+                const res = await Notification.requestPermission();
+                alert(res === "granted" ? "✅ تم تفعيل الإشعارات!" : "لم يتم السماح بالإشعارات.");
+              };
+              document.getElementById("testMorningBtn").onclick = () => fireNotif("🌅 صباح الإنجاز", "ابدأ بصلاة الفجر وورد القرآن قبل الساعة 1!");
+              document.getElementById("testNightBtn").onclick = () => fireNotif("🌙 مراجعة الليل", "راجع مهامك الـ 11 واقفل يومك على 100%!");
+
               document.querySelectorAll("#filterBar button").forEach((btn) => {
-                btn.addEventListener("click", () => {
+                btn.onclick = () => {
                   document.querySelectorAll("#filterBar button").forEach((b) => b.classList.remove("active"));
                   btn.classList.add("active");
                   activeFilter = btn.dataset.cat;
                   renderTasks();
-                });
+                };
               });
 
               function renderTasks() {
@@ -637,7 +1110,7 @@
                 const list = document.getElementById("tasksList");
                 list.innerHTML = "";
 
-                let xpToday = 0;
+                let xpToday = (data.days[todayKey].doseDone || []).length * 15;
                 TASKS.forEach((t) => { if (doneSet.has(t.id)) xpToday += t.xp; });
 
                 const visible = activeFilter === "الكل" ? TASKS : TASKS.filter((t) => t.cat === activeFilter);
@@ -650,19 +1123,17 @@
                       <span class="check">${isDone ? "✓" : ""}</span>
                       <div>
                         <div class="t-title">${t.title}</div>
-                        <span class="t-cat">${t.cat}</span>
+                        <span class="t-cat ${t.catClass}">${t.cat}</span>
                       </div>
                     </div>
                     <span class="t-xp">+${t.xp} XP</span>
                   `;
-                  el.addEventListener("click", () => {
+                  el.onclick = () => {
                     if (doneSet.has(t.id)) doneSet.delete(t.id);
-                    else doneSet.add(t.id);
+                    else { doneSet.add(t.id); playChime(); }
                     data.days[todayKey].done = Array.from(doneSet);
-                    save();
-                    renderTasks();
-                    renderCalendar();
-                  });
+                    save(); renderTasks(); renderCalendar();
+                  };
                   list.appendChild(el);
                 });
 
@@ -673,12 +1144,12 @@
 
                 let monthXp = 0, crowns = 0;
                 Object.values(data.days).forEach((d) => {
-                  const doneArr = d.done || [];
-                  monthXp += doneArr.reduce((s, id) => {
-                    const found = TASKS.find((x) => x.id === id);
-                    return s + (found ? found.xp : 0);
-                  }, 0);
-                  if (doneArr.length === TASKS.length) crowns++;
+                  const arr = d.done || [];
+                  monthXp += arr.reduce((s, id) => {
+                    const f = TASKS.find((x) => x.id === id);
+                    return s + (f ? f.xp : 0);
+                  }, 0) + ((d.doseDone || []).length * 15);
+                  if (arr.length === TASKS.length) crowns++;
                 });
                 document.getElementById("monthXpVal").textContent = monthXp + " XP";
                 document.getElementById("crownVal").textContent = crowns;
@@ -687,7 +1158,7 @@
 
                 const y = new Date(); y.setDate(y.getDate() - 1);
                 const yKey = y.toISOString().slice(0, 10);
-                const showNmt = todayKey > "2027-01-01" && (!data.days[yKey] || (data.days[yKey].done || []).length === 0);
+                const showNmt = todayKey > "2027-01-01" && (!data.days[yKey] || ((data.days[yKey].done || []).length === 0 && !data.days[yKey].exc));
                 document.getElementById("neverMissBanner").style.display = showNmt ? "block" : "none";
               }
 
@@ -695,23 +1166,69 @@
                 const m = data.days[todayKey].mood || "";
                 document.querySelectorAll(".moods button").forEach((btn) => {
                   btn.classList.toggle("active", btn.dataset.mood === m);
-                  btn.onclick = () => {
-                    data.days[todayKey].mood = btn.dataset.mood;
-                    save();
-                    renderMoods();
-                  };
+                  btn.onclick = () => { data.days[todayKey].mood = btn.dataset.mood; save(); renderMoods(); };
                 });
               }
 
+              function renderDoses() {
+                const set = DOSES[data.doseIndex % DOSES.length];
+                document.getElementById("doseBadge").textContent = `Day ${(data.doseIndex % 14) + 1}/14`;
+                const c = document.getElementById("doseContainer");
+                c.innerHTML = "";
+                const doneArr = data.days[todayKey].doseDone || [];
+                set.forEach((item, i) => {
+                  const isDone = doneArr.includes(i);
+                  const div = document.createElement("div");
+                  div.className = "dose-card";
+                  div.innerHTML = `
+                    <div class="row"><span class="dose-cat">${item.cat}</span><span class="t-xp">+15 XP</span></div>
+                    <h3>${item.title}</h3>
+                    <p>${item.desc}</p>
+                    <div class="row">
+                      <a class="btn btn-pill" href="${item.url}" target="_blank" rel="noopener">فتح المصدر ↗</a>
+                      <button type="button" class="btn btn-pill ${isDone ? "btn-primary" : ""}">${isDone ? "✓ تمت الاستفادة" : "✨ تمت الاستفادة (+15 XP)"}</button>
+                    </div>
+                  `;
+                  div.querySelector("button").onclick = () => {
+                    if (!doneArr.includes(i)) {
+                      doneArr.push(i); data.days[todayKey].doseDone = doneArr;
+                      save(); playChime(); renderDoses(); renderTasks();
+                    }
+                  };
+                  c.appendChild(div);
+                });
+              }
+              document.getElementById("swapDoseBtn").onclick = () => {
+                data.doseIndex = (data.doseIndex + 1) % DOSES.length;
+                save(); renderDoses();
+              };
+
               function renderCalendar() {
+                const chart = document.getElementById("chart7");
+                chart.innerHTML = "";
+                const labels = ["أح", "إث", "ثل", "أر", "خم", "جم", "سب"];
+                for (let i = 6; i >= 0; i--) {
+                  const d = new Date(); d.setDate(d.getDate() - i);
+                  const k = d.toISOString().slice(0, 10);
+                  const pct = Math.round((((data.days[k]?.done || []).length) / TASKS.length) * 100);
+                  const col = document.createElement("div");
+                  col.className = "bar-col";
+                  col.innerHTML = `
+                    <span class="bar-pct">${pct}%</span>
+                    <div class="bar-track"><div class="bar-fill" style="height:${Math.max(5, pct)}%;"></div></div>
+                    <span class="bar-lbl">${labels[d.getDay()]}</span>
+                  `;
+                  chart.appendChild(col);
+                }
+
                 const grid = document.getElementById("calGrid");
                 grid.innerHTML = "";
                 for (let i = 1; i <= 31; i++) {
                   const dKey = `2027-01-${String(i).padStart(2, "0")}`;
-                  const count = (data.days[dKey]?.done || []).length;
-                  const pct = Math.round((count / TASKS.length) * 100);
+                  const rec = data.days[dKey] || {};
+                  const pct = Math.round((((rec.done || []).length) / TASKS.length) * 100);
                   const div = document.createElement("div");
-                  div.className = "day" + (pct === 100 ? " full" : pct >= 50 ? " good" : "");
+                  div.className = "day" + (rec.exc ? " exc" : pct === 100 ? " full" : pct >= 50 ? " good" : "");
                   div.textContent = i;
                   grid.appendChild(div);
                 }
@@ -719,52 +1236,38 @@
 
               const dumpEl = document.getElementById("brainDump");
               dumpEl.value = localStorage.getItem("ahmed_dump_2027") || "";
-              dumpEl.addEventListener("input", () => localStorage.setItem("ahmed_dump_2027", dumpEl.value));
-              document.getElementById("clearDumpBtn").addEventListener("click", () => {
-                dumpEl.value = "";
-                localStorage.removeItem("ahmed_dump_2027");
-              });
+              dumpEl.oninput = () => localStorage.setItem("ahmed_dump_2027", dumpEl.value);
+              document.getElementById("clearDumpBtn").onclick = () => { dumpEl.value = ""; localStorage.removeItem("ahmed_dump_2027"); };
 
               let seconds = 25 * 60, timerId = null;
               const timerDisplay = document.getElementById("timerDisplay");
               const startStopBtn = document.getElementById("startStopBtn");
-
               function updateTimerDisplay() {
-                const m = String(Math.floor(seconds / 60)).padStart(2, "0");
-                const s = String(seconds % 60).padStart(2, "0");
-                timerDisplay.textContent = `${m}:${s}`;
+                timerDisplay.textContent = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
               }
-              window.setTimer = function (mins) {
+              window.setTimer = (mins) => {
                 if (timerId) { clearInterval(timerId); timerId = null; }
-                seconds = mins * 60;
-                startStopBtn.textContent = "ابدأ الجلسة";
-                updateTimerDisplay();
+                seconds = mins * 60; startStopBtn.textContent = "ابدأ الجلسة"; updateTimerDisplay();
               };
-              startStopBtn.addEventListener("click", () => {
-                if (timerId) {
-                  clearInterval(timerId); timerId = null;
-                  startStopBtn.textContent = "استكمال";
-                } else {
+              startStopBtn.onclick = () => {
+                if (timerId) { clearInterval(timerId); timerId = null; startStopBtn.textContent = "استكمال"; }
+                else {
                   startStopBtn.textContent = "إيقاف مؤقت";
                   timerId = setInterval(() => {
                     if (seconds > 0) { seconds--; updateTimerDisplay(); }
                     else {
                       clearInterval(timerId); timerId = null;
                       startStopBtn.textContent = "ابدأ الجلسة";
-                      alert("🎉 عاش يا أحمد! خلصت الجلسة.");
+                      fireNotif("🎉 عاش يا بطل!", "خلصت جلسة التركيز بنجاح.");
                     }
                   }, 1000);
                 }
-              });
-              document.getElementById("resetTimerBtn").addEventListener("click", () => window.setTimer(25));
-              document.getElementById("fiveMinBtn").addEventListener("click", () => {
-                window.setTimer(5);
-                startStopBtn.click();
-              });
+              };
+              document.getElementById("resetTimerBtn").onclick = () => window.setTimer(25);
+              document.getElementById("fiveMinBtn").onclick = () => { window.setTimer(5); startStopBtn.click(); };
 
               function updateQuranCountdown() {
-                const now = new Date();
-                const target = new Date();
+                const now = new Date(), target = new Date();
                 target.setHours(13, 0, 0, 0);
                 if (now >= target) target.setDate(target.getDate() + 1);
                 const diff = target - now;
@@ -778,6 +1281,7 @@
 
               renderTasks();
               renderMoods();
+              renderDoses();
               renderCalendar();
             })();
     </script>
