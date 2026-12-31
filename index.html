@@ -1036,6 +1036,14 @@
             <div class="penalty-alert" id="penaltyAlertEl"></div>
         </div>
 
+        <!-- Never Miss Twice Banner -->
+        <div class="reality-banner" id="neverMissBanner" style="display:none; background:linear-gradient(135deg, #f0fdf4 0%, #ffffff 65%, #fef3c7 100%); border-right-color: var(--plant); margin-bottom:18px;">
+            <div class="reality-content">
+                <span class="reality-badge" style="background:var(--plant-soft); color:var(--plant); border-color:var(--plant-border);">🛡️ Never Miss Twice</span>
+                <div class="reality-text" style="font-size:0.89rem;">الوقوع يوم عادي، لكن ما تكسرش السلسلة يومين ورا بعض — ابدأ النهاردة.</div>
+            </div>
+        </div>
+
         <!-- Visual Vibe Strip: الصلاة، البرمجة، والسفر والطموح -->
         <section class="vibe-strip hide-in-lock" aria-label="محاور اليوم">
             <div class="vibe-card prayer">
@@ -1128,6 +1136,16 @@
                         <button type="submit" class="btn btn-primary">+ إضافة</button>
                     </form>
 
+                    <!-- 1-Second Daily Mood Check -->
+                    <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                        <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">✨ تقييم مزاجك اليوم:</span>
+                        <div id="moodCheckBtns" style="display:flex; gap:8px;">
+                            <button class="btn mood-btn" data-mood="🔥" style="padding:4px 10px; font-size:1.1rem;" title="حماسي / طاقة عالية">🔥</button>
+                            <button class="btn mood-btn" data-mood="🙂" style="padding:4px 10px; font-size:1.1rem;" title="مستقر / هادي">🙂</button>
+                            <button class="btn mood-btn" data-mood="😴" style="padding:4px 10px; font-size:1.1rem;" title="متعب / كسلان">😴</button>
+                        </div>
+                    </div>
+
                     <!-- Smart Daily Notification Schedule (Max 3/Day: Morning + Night + 1 Alert) -->
                     <div class="notif-schedule-box hide-in-lock">
                         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -1174,6 +1192,10 @@
                     </div>
 
                     <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                            <span style="font-size:0.82rem; font-weight:700; color:var(--text-muted);">⚡ قاعدة الـ 5 دقائق (ابدأ فوراً وانسَ التردد)</span>
+                            <button class="btn" id="fiveMinRuleBtn" style="padding:5px 12px; font-size:0.78rem; background:var(--plant-soft); border-color:var(--plant-border); color:var(--plant);">⏱️ ابدأ 5 دقائق</button>
+                        </div>
                         <div style="display:flex; justify-content:space-between; align-items:center;">
                             <span style="font-size:0.82rem; font-weight:700; color:var(--text-muted);">📝 تفريغ الأفكار المشتتة (يحفظ تلقائياً)</span>
                             <button class="btn" id="clearPadBtn" style="padding:3px 8px; font-size:0.75rem;">🗑️ مسح</button>
@@ -1502,6 +1524,7 @@
                                 : { first: false, second: false },
                             scratchpad: typeof src.scratchpad === "string" ? src.scratchpad : "",
                             notificationsEnabled: Boolean(src.notificationsEnabled),
+                            moods: src.moods && typeof src.moods === "object" ? src.moods : {},
                             notifConfig
                         };
 
@@ -1763,6 +1786,33 @@
                         const stats = calculateTodayStats();
                         const today = getTodayKey();
                         const currentMonthPrefix = today.slice(0, 7);
+
+                        // 2. Never Miss Twice badge check (for yesterday)
+                        const yesterdayDate = new Date();
+                        yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+                        const yKey = `${yesterdayDate.getFullYear()}-${String(yesterdayDate.getMonth() + 1).padStart(2, "0")}-${String(yesterdayDate.getDate()).padStart(2, "0")}`;
+                        const yRecord = state.history[yKey];
+                        const neverMissBanner = document.getElementById("neverMissBanner");
+                        if (neverMissBanner) {
+                            // If yesterday had 0 completed tasks (or no record/0 percent), show banner
+                            const yDone = yRecord ? (yRecord.done || 0) : 0;
+                            const yExcuse = yRecord ? Boolean(yRecord.excuse) : false;
+                            if (yDone === 0 && !yExcuse) {
+                                neverMissBanner.style.display = "flex";
+                            } else {
+                                neverMissBanner.style.display = "none";
+                            }
+                        }
+
+                        // 3. Render Mood Buttons state
+                        const currentMood = state.moods[today] || "";
+                        document.querySelectorAll(".mood-btn").forEach(btn => {
+                            if (btn.dataset.mood === currentMood) {
+                                btn.classList.add("active");
+                            } else {
+                                btn.classList.remove("active");
+                            }
+                        });
 
                         let monthXp = 0;
                         let activeDays = 0;
