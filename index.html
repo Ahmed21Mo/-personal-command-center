@@ -1260,7 +1260,7 @@
                     // الحد الأقصى للإشعارات المسموح بها في اليوم الواحد (إشعار صباح + إشعار ليل + تنبيه مهم واحد)
                     const MAX_DAILY_NOTIFICATIONS = 3;
 
-                    const QUOTES_2027 = [
+                    QUOTES_2027 = [
                       "يا أحمد، محدش هيجيلك ينقذك، قوم اعمل اللي عليك دلوقتي.",
                       "الراحة دلوقتي هي ندم بعدين، والتعب دلوقتي هو راحتك بكرة.",
                       "أنت مش صغير على إنك تضيع وقتك، كل يوم بيعدي مش راجع.",
@@ -1495,7 +1495,7 @@
                             penaltyXp: Number(src.penaltyXp) || 0,
                             lastPenaltyMessage: typeof src.lastPenaltyMessage === "string" ? src.lastPenaltyMessage : "",
                             isExcuseToday: Boolean(src.isExcuseToday),
-                            quoteIndex: Number.isInteger(src.quoteIndex) ? ((src.quoteIndex % const QUOTES_2027.length) + const QUOTES_2027.length) % const QUOTES_2027.length : 0,
+                            quoteIndex: Number.isInteger(src.quoteIndex) ? ((src.quoteIndex % QUOTES_2027.length) + QUOTES_2027.length) % QUOTES_2027.length : 0,
                             doseIndex: typeof src.doseIndex === "number" ? src.doseIndex : ((new Date().getDate() - 1) % DOSE_BANK.length),
                             doseDone: src.doseDone && typeof src.doseDone === "object"
                                 ? { first: Boolean(src.doseDone.first), second: Boolean(src.doseDone.second) }
@@ -1535,7 +1535,7 @@
                         }
 
                         // تغيير الجملة المحفزة في كل مرة يدخل فيها المستخدم على التطبيق
-                        normalized.quoteIndex = (normalized.quoteIndex + 1) % const QUOTES_2027.length;
+                        normalized.quoteIndex = (normalized.quoteIndex + 1) % QUOTES_2027.length;
                         normalized.lastDate = today;
                         return normalized;
                     }
@@ -1825,7 +1825,7 @@
                         const banner = document.getElementById("realityBanner");
                         const badge = document.getElementById("realityBadge");
                         const text = document.getElementById("realityText");
-                        const qItem = const QUOTES_2027[state.quoteIndex % const QUOTES_2027.length];
+                        const qItem = QUOTES_2027[state.quoteIndex % QUOTES_2027.length];
 
                         banner.classList.remove("warning-state", "success-state");
 
@@ -2139,7 +2139,7 @@
 
                     function initEvents() {
                         document.getElementById("nextQuoteBtn").addEventListener("click", () => {
-                            state.quoteIndex = (state.quoteIndex + 1) % const QUOTES_2027.length;
+                            state.quoteIndex = (state.quoteIndex + 1) % QUOTES_2027.length;
                             playSound("tick");
                             saveState();
                             renderHeaderAndKPIs();
