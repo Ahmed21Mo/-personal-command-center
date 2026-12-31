@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="theme-color" content="#0f766e" />
-    <title>نظام الإنجاز اليومي | Command Center</title>
+    <meta name="theme-color" content="#0d9488" />
+    <meta name="apple-mobile-web-app-title" content="Axis" />
+    <title>Axis | Daily OS</title>
+    <link rel="manifest" href="manifest.json" />
     <style>
         :root {
             --bg: #f4f7fb;
             --surface: rgba(255, 255, 255, 0.92);
-            --surface-solid: #ffffff;
             --text: #0f172a;
             --text-secondary: #475569;
             --border: rgba(148, 163, 184, 0.28);
-            /* Tech + Nature Palette */
             --emerald: #10b981;
             --emerald-dark: #059669;
             --emerald-soft: #ecfdf5;
@@ -26,8 +26,6 @@
             --amber: #d97706;
             --amber-soft: #fffbeb;
             --amber-border: #fde68a;
-            --rose: #e11d48;
-            --rose-soft: #fff1f2;
             --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
             --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.07);
             --shadow-glow: 0 8px 24px rgba(13, 148, 136, 0.22);
@@ -58,7 +56,6 @@
                 display: none !important;
             }
 
-        /* Glass Cards */
         .card {
             background: var(--surface);
             backdrop-filter: blur(12px);
@@ -85,7 +82,6 @@
             color: var(--text-secondary);
         }
 
-        /* Badges */
         .badge {
             display: inline-flex;
             align-items: center;
@@ -111,7 +107,6 @@
             border-color: var(--amber-border);
         }
 
-        /* Buttons */
         .btn {
             display: inline-flex;
             align-items: center;
@@ -171,7 +166,7 @@
                 border-color: transparent;
             }
 
-        /* Header Hero */
+        /* Header */
         .header-card {
             background: linear-gradient(135deg, rgba(255,255,255,0.96) 0%, rgba(240,253,250,0.95) 55%, rgba(238,242,255,0.95) 100%);
             border: 1px solid rgba(13, 148, 136, 0.18);
@@ -208,19 +203,19 @@
         }
 
         .brand h1 {
-            font-size: 1.22rem;
+            font-size: 1.25rem;
             margin: 0;
             font-weight: 900;
             letter-spacing: -0.3px;
+            direction: ltr;
+            text-align: right;
             background: linear-gradient(135deg, #0f172a, #0d9488, #4f46e5);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .brand .tag {
-            direction: ltr;
-            text-align: right;
-            font-size: 0.74rem;
+            font-size: 0.75rem;
             font-weight: 700;
             color: var(--teal);
         }
@@ -306,7 +301,7 @@
             box-shadow: var(--shadow-sm);
         }
 
-        /* Multi-Color KPI Grid */
+        /* KPIs */
         .kpis {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -402,7 +397,6 @@
             font-weight: 700;
         }
 
-        /* Section Title */
         .sec-title {
             font-size: 0.98rem;
             font-weight: 800;
@@ -412,7 +406,6 @@
             margin: 0;
         }
 
-        /* Progress Bar */
         .progress-wrap {
             background: #e2e8f0;
             height: 11px;
@@ -429,7 +422,6 @@
             transition: width 0.3s ease;
         }
 
-        /* Tasks */
         .filters {
             display: flex;
             gap: 6px;
@@ -532,7 +524,6 @@
             white-space: nowrap;
         }
 
-        /* Mood Bar */
         .mood-bar {
             margin-top: 12px;
             padding-top: 12px;
@@ -561,7 +552,6 @@
                     transform: scale(1.08);
                 }
 
-        /* Timer */
         .timer-display {
             font-size: 2.85rem;
             font-weight: 900;
@@ -574,7 +564,6 @@
             -webkit-text-fill-color: transparent;
         }
 
-        /* Doses */
         .dose-card {
             border: 1px solid var(--border);
             background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
@@ -614,7 +603,6 @@
             color: var(--text-secondary);
         }
 
-        /* Time Input */
         input[type="time"] {
             border: 1px solid var(--border);
             border-radius: 9px;
@@ -625,7 +613,6 @@
             background: #f8fafc;
         }
 
-        /* Brain Dump */
         textarea {
             width: 100%;
             border: 1px solid var(--border);
@@ -646,7 +633,6 @@
                 box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
             }
 
-        /* 7-Day Bar Chart */
         .chart-box {
             display: flex;
             align-items: flex-end;
@@ -700,7 +686,6 @@
             color: var(--text-secondary);
         }
 
-        /* Calendar Grid */
         .cal-grid {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
@@ -761,12 +746,13 @@
             color: var(--text-secondary);
             margin-top: 12px;
             font-weight: 700;
+            direction: ltr;
         }
     </style>
 </head>
 <body>
 
-    <!-- الهيدر واللوجو الهندسي -->
+    <!-- Header & Logo -->
     <div class="card header-card">
         <svg class="header-deco" viewBox="0 0 120 120" fill="none" aria-hidden="true">
             <circle cx="60" cy="60" r="46" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="6 6" />
@@ -782,20 +768,21 @@
                     </svg>
                 </div>
                 <div>
-                    <h1>نظام الإنجاز اليومي</h1>
-                    <div class="tag">Command Center • 2027</div>
+                    <h1>Axis Daily OS</h1>
+                    <div class="tag">نظام الإنجاز اليومي • 2027</div>
                 </div>
             </div>
             <span class="badge badge-indigo" id="levelBadge">Level 1 • مبتدئ منضبط</span>
         </header>
         <div class="header-actions">
+            <button type="button" class="btn btn-primary btn-pill" id="installAppBtn" style="display:none;">📲 تثبيت التطبيق</button>
             <button type="button" class="btn btn-pill" id="lockInBtn">🎯 وضع التركيز</button>
             <button type="button" class="btn btn-pill" id="enableNotifBtn">🔔 تفعيل الإشعارات</button>
             <button type="button" class="btn btn-pill btn-amber" id="excDayBtn">🚗 مشوار / استثناء</button>
         </div>
     </div>
 
-    <!-- مربع الحكم القوية (Dark Tech Accent) -->
+    <!-- Quote Hero -->
     <div class="card quote-hero">
         <span class="quote-label">⚡ رسالة الواقع الآن</span>
         <p id="quoteText"></p>
@@ -810,7 +797,7 @@
         🛡️ الوقوع يوم عادي، لكن ما تكسرش السلسلة يومين ورا بعض — ابدأ النهاردة.
     </div>
 
-    <!-- مؤشرات الأداء الملونة (KPIs) -->
+    <!-- KPIs -->
     <div class="kpis hide-in-lock">
         <div class="kpi k-emerald">
             <div class="kpi-icon">⚡</div>
@@ -830,7 +817,7 @@
         </div>
     </div>
 
-    <!-- المهام الـ 11 -->
+    <!-- Tasks -->
     <div class="card">
         <div class="row">
             <h2 class="sec-title">📋 مهام اليوم والالتزامات</h2>
@@ -857,7 +844,7 @@
         </div>
     </div>
 
-    <!-- مؤقت التركيز + قاعدة الـ 5 دقائق -->
+    <!-- Timer -->
     <div class="card">
         <div class="row">
             <h2 class="sec-title">⏱️ مؤقت التركيز (Deep Work)</h2>
@@ -873,7 +860,7 @@
         </div>
     </div>
 
-    <!-- جرعة التطوير اليومية بالفيديوهات واللينكات -->
+    <!-- Daily Growth Dose -->
     <div class="card hide-in-lock">
         <div class="row">
             <h2 class="sec-title">🚀 جرعة التطوير اليومية</h2>
@@ -885,7 +872,7 @@
         <div id="doseContainer"></div>
     </div>
 
-    <!-- جدولة الإشعارات الذكية -->
+    <!-- Notifications -->
     <div class="card hide-in-lock">
         <div class="row" style="margin-bottom:10px;">
             <h2 class="sec-title">🔔 جدولة الإشعارات الذكية</h2>
@@ -905,7 +892,7 @@
         </div>
     </div>
 
-    <!-- تفريغ الأفكار المشتتة -->
+    <!-- Brain Dump -->
     <div class="card">
         <div class="row" style="margin-bottom:8px;">
             <h2 class="sec-title">📝 تفريغ الأفكار المشتتة (يحفظ تلقائياً)</h2>
@@ -914,7 +901,7 @@
         <textarea id="brainDump" placeholder="اكتب أي فكرة تيجي في بالك وقت المذاكرة عشان متفتحش الموبايل..."></textarea>
     </div>
 
-    <!-- سجل التقدم الشهري + رسم بياني ملون لآخر 7 أيام -->
+    <!-- Calendar & Chart -->
     <div class="card hide-in-lock">
         <div class="row">
             <h2 class="sec-title">📅 سجل التقدم الشهري (يناير 2027)</h2>
@@ -930,11 +917,34 @@
         </div>
     </div>
 
-    <footer>نظام الإنجاز اليومي • Command Center 2027</footer>
+    <footer>Axis | Daily OS • 2027</footer>
 
     <script>
             // @ts-nocheck
             (function () {
+              // Service Worker registration for PWA Install
+              if ("serviceWorker" in navigator) {
+                window.addEventListener("load", () => {
+                  navigator.serviceWorker.register("sw.js").catch(() => {});
+                });
+              }
+
+              // Custom Install Button
+              let deferredPrompt = null;
+              const installBtn = document.getElementById("installAppBtn");
+              window.addEventListener("beforeinstallprompt", (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                installBtn.style.display = "inline-flex";
+              });
+              installBtn.addEventListener("click", async () => {
+                if (!deferredPrompt) return;
+                deferredPrompt.prompt();
+                await deferredPrompt.userChoice;
+                deferredPrompt = null;
+                installBtn.style.display = "none";
+              });
+
               const QUOTES_2027 = [
                 "بطل تضحك على نفسك، أنت مش مضغوط.. أنت بتتلكع.",
                 "الوقت اللي بتضيعه على الموبايل، غيرك بياخد بيه شغلك ومكانك.",
@@ -1026,8 +1036,8 @@
                 ]
               ];
 
-              const STORAGE_KEY = "ahmed_enterprise_cc_2027";
-              const LAST_QUOTE_KEY = "ahmed_last_quote_idx_ent";
+              const STORAGE_KEY = "axis_daily_os_2027";
+              const LAST_QUOTE_KEY = "axis_last_quote_idx";
               const todayKey = new Date().toISOString().slice(0, 10);
               let activeFilter = "الكل";
 
@@ -1235,9 +1245,9 @@
               }
 
               const dumpEl = document.getElementById("brainDump");
-              dumpEl.value = localStorage.getItem("ahmed_dump_2027") || "";
-              dumpEl.oninput = () => localStorage.setItem("ahmed_dump_2027", dumpEl.value);
-              document.getElementById("clearDumpBtn").onclick = () => { dumpEl.value = ""; localStorage.removeItem("ahmed_dump_2027"); };
+              dumpEl.value = localStorage.getItem("axis_dump_2027") || "";
+              dumpEl.oninput = () => localStorage.setItem("axis_dump_2027", dumpEl.value);
+              document.getElementById("clearDumpBtn").onclick = () => { dumpEl.value = ""; localStorage.removeItem("axis_dump_2027"); };
 
               let seconds = 25 * 60, timerId = null;
               const timerDisplay = document.getElementById("timerDisplay");
