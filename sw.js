@@ -1,4 +1,4 @@
-const CACHE_NAME = "ahmed-command-center-v8";
+const CACHE_NAME = "ahmed-command-center-2027-v2";
 const ASSETS = [
     "./",
     "./index.html",
