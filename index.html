@@ -1254,13 +1254,13 @@
 
     <script>
                 (function () {
-                    const STORAGE_KEY = "ahmed_command_center_2027_v1";
+                    const STORAGE_KEY = "ahmed_command_center_2027_v2";
                     const LEGACY_KEY = "ahmed_command_center_v8";
 
                     // الحد الأقصى للإشعارات المسموح بها في اليوم الواحد (إشعار صباح + إشعار ليل + تنبيه مهم واحد)
                     const MAX_DAILY_NOTIFICATIONS = 3;
 
-                    QUOTES_2027 = [
+                    const QUOTES_2027 = [
                       "يا أحمد، محدش هيجيلك ينقذك، قوم اعمل اللي عليك دلوقتي.",
                       "الراحة دلوقتي هي ندم بعدين، والتعب دلوقتي هو راحتك بكرة.",
                       "أنت مش صغير على إنك تضيع وقتك، كل يوم بيعدي مش راجع.",
@@ -1979,9 +1979,9 @@
                         }
 
                         const now = new Date();
-                        const year = now.getFullYear();
-                        const month = now.getMonth();
-                        const monthName = now.toLocaleDateString("ar-EG", { month: "long", year: "numeric" });
+                        const year = 2027;
+                        const month = now.getFullYear() < 2027 ? 0 : now.getMonth();
+                        const monthName = new Date(year, month, 1).toLocaleDateString("ar-EG", { month: "long", year: "numeric" });
                         document.getElementById("monthTitleEl").textContent = `📅 سجل التقدم الشهري (${monthName})`;
 
                         const daysInMonth = new Date(year, month + 1, 0).getDate();
