@@ -1081,22 +1081,22 @@
         <!-- KPI Summary Bar -->
         <section class="kpi-grid hide-in-lock">
             <div class="kpi-card">
-                <div class="kpi-label"><span>⚡ نقاط اليوم</span><span>TODAY_XP</span></div>
+                <div class="kpi-label"><span>⚡ نقاط اليوم</span></div>
                 <div class="kpi-value" id="todayXpEl">0 XP</div>
                 <div class="kpi-sub lost-xp" id="lostXpEl">متبقي 235 XP بتضيع منك النهاردة</div>
             </div>
             <div class="kpi-card">
-                <div class="kpi-label"><span>🌿 نقاط الشهر</span><span>MONTH_XP</span></div>
+                <div class="kpi-label"><span>🌿 نقاط الشهر</span></div>
                 <div class="kpi-value" id="monthXpEl">0 XP</div>
                 <div class="kpi-sub" id="activeDaysEl">0 أيام نشطة هذا الشهر</div>
             </div>
             <div class="kpi-card">
-                <div class="kpi-label"><span>🔥 سلسلة الالتزام</span><span>STREAK</span></div>
+                <div class="kpi-label"><span>🔥 سلسلة الالتزام</span></div>
                 <div class="kpi-value" id="streakEl">🔥 0 يوم</div>
                 <div class="kpi-sub">تستمر مع الإنجاز ≥80% أو الاستثناء</div>
             </div>
             <div class="kpi-card">
-                <div class="kpi-label"><span>👑 أيام القمة (100%)</span><span>CROWN</span></div>
+                <div class="kpi-label"><span>👑 أيام القمة (100%)</span></div>
                 <div class="kpi-value" id="perfectDaysEl">👑 0</div>
                 <div class="kpi-sub">أتمّ 100% من مهامك لرفع الرصيد</div>
             </div>
@@ -1398,10 +1398,11 @@
                         { id: "t5", title: "صلاة العشاء", category: "العبادات", xp: 15, checked: false, isDefault: true },
                         { id: "t6", title: "حفظ ورد القرآن بالتجويد (قبل 1 ظهراً)", category: "العبادات", xp: 30, checked: false, isDefault: true },
                         { id: "t7", title: "مذاكرة الكلية (ساعتين)", category: "المذاكرة والتطوير", xp: 40, checked: false, isDefault: true },
-                        { id: "t8", title: "مذاكرة البرمجة C# / .NET (4 ساعات)", category: "المذاكرة والتطوير", xp: 60, checked: false, isDefault: true },
+                        { id: "t8", title: "مذاكرة البرمجة <span dir=\"ltr\">C# / .NET</span> (4 ساعات)", category: "المذاكرة والتطوير", xp: 60, checked: false, isDefault: true },
                         { id: "t9", title: "مراجعة إنجليزي (ساعة واحدة في اليوم)", category: "المذاكرة والتطوير", xp: 35, checked: false, isDefault: true },
-                        { id: "t10", title: "تمارين رياضية في البيت (10 دقائق)", category: "الانضباط", xp: 20, checked: false, isDefault: true },
-                        { id: "t11", title: "الانضباط وعدم فتح الهاتف وقت المذاكرة", category: "الانضباط", xp: 25, checked: false, isDefault: true }
+                        { id: "t10", title: "تطوير لغة (ساعة في اليوم)", category: "المذاكرة والتطوير", xp: 35, checked: false, isDefault: true },
+                        { id: "t11", title: "تمارين رياضية في البيت (10 دقائق)", category: "الانضباط", xp: 20, checked: false, isDefault: true },
+                        { id: "t12", title: "الانضباط وعدم فتح الهاتف وقت المذاكرة", category: "الانضباط", xp: 25, checked: false, isDefault: true }
                     ];
 
                     const DOSE_BANK = [
@@ -1518,7 +1519,7 @@
                             lastPenaltyMessage: typeof src.lastPenaltyMessage === "string" ? src.lastPenaltyMessage : "",
                             isExcuseToday: Boolean(src.isExcuseToday),
                             quoteIndex: Number.isInteger(src.quoteIndex) ? ((src.quoteIndex % QUOTES_2027.length) + QUOTES_2027.length) % QUOTES_2027.length : 0,
-                            doseIndex: typeof src.doseIndex === "number" ? src.doseIndex : ((new Date().getDate() - 1) % DOSE_BANK.length),
+                            doseIndex: typeof src.doseIndex === "number" ? src.doseIndex : 0,
                             doseDone: src.doseDone && typeof src.doseDone === "object"
                                 ? { first: Boolean(src.doseDone.first), second: Boolean(src.doseDone.second) }
                                 : { first: false, second: false },
